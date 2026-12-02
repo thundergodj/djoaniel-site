@@ -3,11 +3,11 @@
    Reconciled 1:1 against reference/design-export/tokens/*.css
    ("Djoaniel Style" — extracted verbatim from the .fig)
 
-   THREE families, three voices. Revised 2026-07-26.
+   TWO families, two voices. Revised 2026-12-02.
 
-     Instrument Serif — THE ARGUMENT. Every headline, claim and quote.
-                        Sentence case, always. Never uppercase.
-     Radio Canada     — THE STRUCTURE. Wordmark, body prose, UI.
+     Radio Canada     — THE ARGUMENT. Headlines and claims at 600.
+                        (Instrument Serif held this role until 2026-12-02.)
+                      — THE STRUCTURE. Wordmark at 700, prose and UI at 400.
      IBM Plex Mono    — THE MACHINE. Labels, readouts, eyebrows, data.
 
    Removed: Instrument Sans (the type lock retired it) and Anybody 900
@@ -80,16 +80,17 @@
   --data-ok:var(--sage);            /* resolved — the "after" side of a fix */
 
   /* families */
-  --font-display:"Instrument Serif",ui-serif,Georgia,"Times New Roman",serif;
+  --font-display:var(--font-sans); /* was Instrument Serif, retired 2026-12-02 */
+  --display-weight:600;
   --font-sans:"Radio Canada",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   /* the wordmark is Radio Canada 700 — J and I are tailed and barred */
   --font-wordmark:var(--font-sans);
 
   /* type shorthands */
-  --text-hero:88px/84.48px var(--font-display);
-  --text-display-lg:46px/52px var(--font-display);
-  --text-display-md:40px/45.6px var(--font-display);
+  --text-hero:var(--display-weight) 88px/84.48px var(--font-display);
+  --text-display-lg:var(--display-weight) 46px/52px var(--font-display);
+  --text-display-md:var(--display-weight) 40px/45.6px var(--font-display);
   --text-wordmark:188px/146.64px var(--font-wordmark);
   --text-body-lg:17px/29.75px var(--font-sans);
 
@@ -273,12 +274,12 @@ body{margin:0;background:var(--surface-page);color:var(--text-body);
   font:var(--text-body-lg);text-rendering:optimizeLegibility}
 
 /* ==================================================================
-   DISPLAY — Instrument Serif. One weight (400) + italic, no axes.
-   Hairline survival = size floor + no synthetic bold + full-stroke
-   rendering. Never set below 24px.
+   DISPLAY — Radio Canada at --display-weight (600). Was Instrument Serif
+   until 2026-12-02. Synthesis stays off so a missing weight never fakes
+   bold. The serif's 24px floor no longer applies.
    ================================================================== */
 .disp,.d-hero,.d-lg,.d-md,.stat .v,.pq q{
-  font-family:var(--font-display);font-weight:400;
+  font-family:var(--font-display);font-weight:var(--display-weight);
   font-synthesis-weight:none;font-synthesis-style:none;
   -webkit-font-smoothing:subpixel-antialiased;-moz-osx-font-smoothing:auto;
   color:var(--text-primary);text-wrap:pretty;
@@ -294,7 +295,7 @@ body{margin:0;background:var(--surface-page);color:var(--text-body);
 
 /* 02 · section headline and brief claim — the same rung, so the same style.
    A clear step down from the title rather than a near-match of it. */
-.d-lg,.claim{font-family:var(--font-display);font-weight:400;
+.d-lg,.claim{font-family:var(--font-display);font-weight:var(--display-weight);
   font-synthesis-weight:none;font-synthesis-style:none;
   -webkit-font-smoothing:subpixel-antialiased;-moz-osx-font-smoothing:auto;
   color:var(--text-primary);text-wrap:balance;
@@ -322,7 +323,7 @@ body{margin:0;background:var(--surface-page);color:var(--text-body);
 /* mono "//" aside — the NDA/meta device */
 .mono-note{display:flex;gap:var(--space-2xs);max-width:var(--prose);
   font:var(--text-data-value);color:var(--text-muted);margin:var(--space-md) 0 0;text-wrap:pretty}
-.mono-note::before{content:'//';color:var(--text-faint);flex-shrink:0}
+/* .mono-note::before carried a '//' prefix until 2026-12-02 */
 
 /* ==================================================================
    SECTION RULE — mono eyebrow + 1px ink rule + blue square.
@@ -1073,14 +1074,14 @@ section[id],main[id],.live[id],.sec[id]{
 .pn .k{display:flex;align-items:center;gap:9px;font:var(--text-label);
   letter-spacing:0.04em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}
 .pn.next .k{justify-content:flex-end}
-.pn .t{font-family:var(--font-display);font-weight:400;font-size:28px;line-height:1.1;
+.pn .t{font-family:var(--font-display);font-weight:var(--display-weight);font-size:28px;line-height:1.1;
   letter-spacing:-.03em;text-transform:uppercase;color:var(--text-primary)}
 
 .foot{border-top:var(--border-hair);margin-top:var(--space-5xl)}
 .foot .in{max-width:var(--csmax);margin:0 auto;padding:var(--space-lg) var(--gut);
   display:flex;align-items:center;justify-content:space-between;gap:var(--space-lg)}
 .foot .z{font:var(--text-caption);letter-spacing:0.02em;color:var(--text-muted)}
-/* 意識 — Instrument Serif has no CJK. Pinned to a Mincho stack. */
+/* 意識 — the Latin faces have no CJK. Pinned to a Mincho stack. */
 .foot .mk{font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;
   font-size:20px;letter-spacing:.2em;color:var(--text-primary)} /* CJK — .2em is correct here and exempt from the mono tracking rule; Mincho is not monospace */
 
@@ -1126,7 +1127,7 @@ section[id],main[id],.live[id],.sec[id]{
 .wrow .n{font-family:var(--font-mono);font-weight:600;font-size:15px;line-height:1;
   letter-spacing:-.025em;color:var(--text-faint);padding-top:6px}
 .wrow:hover .n{color:var(--text-primary)}
-.wrow .t{font-family:var(--font-display);font-weight:400;
+.wrow .t{font-family:var(--font-display);font-weight:var(--display-weight);
   font-size:clamp(26px,3vw,34px);line-height:1.08;letter-spacing:-.03em;
   text-transform:uppercase;color:var(--text-primary);margin:0}
 .wrow .tags{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-top:11px}

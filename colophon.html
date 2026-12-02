@@ -17,7 +17,7 @@
 <meta name="description" content="The type lock, semantic palette, accessibility checks and no-framework build behind djoaniel.com. The site is the work sample.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Radio+Canada:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Radio+Canada:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
 <link rel="stylesheet" href="assets/eishiki-v3.css">
@@ -59,7 +59,7 @@
   text-transform:uppercase;color:var(--text-muted)}
 .spec .k small{display:block;text-transform:none;font:var(--mono-caption);
   letter-spacing:var(--track-data);color:var(--text-muted);margin-top:4px}
-.spec .serif{font-family:var(--font-display);font-size:34px;line-height:1.1;letter-spacing:-.02em}
+.spec .serif{font-family:var(--font-display);font-weight:var(--display-weight);font-size:34px;line-height:1.1;letter-spacing:-.02em}
 .spec .body{font-family:var(--font-sans);font-size:17px;line-height:1.5}
 .spec .mono{font:var(--mono-label);letter-spacing:var(--track-label);
   text-transform:uppercase;color:var(--text-primary)}
@@ -100,7 +100,7 @@
 .floor .lb{font:var(--mono-caption);letter-spacing:var(--track-caption);text-transform:uppercase;
   color:var(--text-muted);margin-bottom:13px}
 .floor .smp{line-height:1.06;letter-spacing:-.02em;color:var(--text-primary);
-  font-family:var(--font-display);font-weight:400}
+  font-family:"Instrument Serif",ui-serif,Georgia,serif;font-weight:400}
 .floor .smp.swapped{font-family:var(--font-sans);font-weight:700;letter-spacing:-.03em}
 .floor .flag{display:inline-block;margin-top:15px;padding:5px 9px;border:var(--border-hair);
   font:var(--mono-label);letter-spacing:var(--track-label);text-transform:uppercase;
@@ -175,8 +175,8 @@
 
     <section class="sect" id="s01">
       <div class="srule"><span class="eb">01 · Type</span><span class="ln"></span><span class="sq"></span></div>
-      <p class="prose">Three families, one job each. <b>Instrument Serif</b> carries display and statements. <b>Radio Canada</b> carries prose and the wordmark. <b>IBM Plex Mono</b> carries labels, data, and captions — the machine-read voice.</p>
-      <p class="prose">The serif has one hard production rule: <b>it never renders below 24px.</b> 22px is the arithmetic edge; 24px is the production floor with safety margin. Its thin strokes are about a fifteenth of cap height, so at 16px a hairline falls to roughly three-quarters of a device pixel and the rasteriser greys it into mush — on a 1× display, retina cannot be assumed. Where a viewport can't afford 24px, titles swap to Radio Canada 700 rather than shrink the serif into its failure zone.</p>
+      <p class="prose">Two families. <b>Radio Canada</b> carries headlines at 600, prose at 400, and the wordmark at 700. <b>IBM Plex Mono</b> carries labels, data, and captions — the machine-read voice.</p>
+      <p class="prose">Until December 2026 the display face was <b>Instrument Serif</b>, under one hard production rule: <b>it never rendered below 24px.</b> 22px is the arithmetic edge; 24px was the production floor with safety margin. Its thin strokes are about a fifteenth of cap height, so at 16px a hairline falls to roughly three-quarters of a device pixel and the rasteriser greys it into mush — on a 1× display, retina cannot be assumed. Where a viewport couldn't afford 24px, titles swapped to Radio Canada 700 rather than shrink the serif into its failure zone. The test below is kept as the record.</p>
       <div class="floor">
         <p class="hd">The 24px floor <span class="px" id="flPx">31px</span></p>
         <div class="ctl">
@@ -200,8 +200,8 @@
       </div>
 
       <div class="spec" style="margin-top:var(--space-lg)">
-        <div class="r"><div class="k">Instrument Serif<small>display · statements</small></div><div class="serif">Dense systems, read at a glance.</div></div>
-        <div class="r"><div class="k">Radio Canada<small>prose · wordmark</small></div><div class="body">The body voice. Calm measure, generous leading — the frame is dense, the reading is quiet.</div></div>
+        <div class="r"><div class="k">Radio Canada 600<small>display · statements</small></div><div class="serif">Dense systems, read at a glance.</div></div>
+        <div class="r"><div class="k">Radio Canada 400<small>prose · UI</small></div><div class="body">The body voice. Calm measure, generous leading — the frame is dense, the reading is quiet.</div></div>
         <div class="r"><div class="k">IBM Plex Mono<small>labels · data</small></div><div class="mono">Case study 01 · No value returned</div></div>
       </div>
     </section>

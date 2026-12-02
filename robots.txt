@@ -9,4 +9,8 @@ Disallow: /type-lock
 Allow: /og.png
 Disallow: /og$
 
+# The craft portal is shared by direct link only. Not listed in nav,
+# not in the sitemap, noindex on the page itself.
+Disallow: /craft
+
 Sitemap: https://www.djoaniel.com/sitemap.xml

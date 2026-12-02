@@ -575,8 +575,7 @@
       'Focus / Paper: ' + ratioLabel(values.paper, 3),
       'Overlays: ' + (enabledOverlayIds().join(', ') || 'none'),
       '',
-      'Fonts: Instrument Serif ' + fontStatus('Instrument Serif') +
-        '; Radio Canada ' + fontStatus('Radio Canada') +
+      'Fonts: Radio Canada ' + fontStatus('Radio Canada') +
         '; IBM Plex Mono ' + fontStatus('IBM Plex Mono'),
       'Overflow containers: ' + overflow.length,
       'Targets below 24 px: ' + targets.failed + ' / ' + targets.total

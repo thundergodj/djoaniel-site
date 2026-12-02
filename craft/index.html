@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Craft — Figma source files · Djoaniel Hernandez</title>
+
+<!-- Hidden portal. Direct link only: no nav entry, no sitemap entry, no index. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="The Figma source files behind the work. Shared by direct link.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Radio+Canada:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
+<link rel="stylesheet" href="../assets/eishiki-v3.css">
+<meta name="theme-color" content="#F7F6F2">
+
+<!-- Localhost-only accent comparison -->
+<link rel="stylesheet" href="../assets/local-debug.css">
+<script defer src="../assets/local-debug.js"></script>
+
+<style>
+  /* Page-local instrument CSS. Class names are page-local and WILL collide,
+     so everything here is scoped under .cft. */
+  .cft-poster{margin:0;padding:var(--space-lg) 0}
+  .cft-poster img{display:block;width:100%;height:auto;border:0.667px solid var(--border-default)}
+  .cft-poster figcaption{margin-top:var(--space-sm);font:var(--mono-caption);
+    letter-spacing:var(--track-caption);color:var(--text-muted)}
+
+  /* Shown only if the poster has not been exported yet. Never ships blank. */
+  .cft-hold{display:grid;place-items:center;min-height:360px;
+    border:0.667px dashed var(--border-default);background:var(--surface-card-25);
+    padding:var(--space-2xl);text-align:center}
+  .cft-hold .k{font:var(--mono-label);letter-spacing:var(--track-label);
+    text-transform:uppercase;color:var(--text-muted)}
+  .cft-hold p{max-width:46ch;margin:var(--space-sm) 0 0;font-family:var(--font-sans);
+    color:var(--text-secondary)}
+
+  .cft-frame{position:relative;width:100%;aspect-ratio:16/10;border:0.667px solid var(--border-default)}
+  .cft-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+  .cft-files{margin:0;padding:0;list-style:none}
+  .cft-files li{display:grid;grid-template-columns:auto 1fr;gap:var(--space-md);
+    align-items:baseline;padding:var(--space-sm) 0;
+    border-bottom:0.667px solid var(--border-subtle)}
+  .cft-files li:last-child{border-bottom:0}
+  .cft-files .n{font:var(--mono-label);letter-spacing:var(--track-label);color:var(--accent)}
+  .cft-files b{display:block;font-family:var(--font-sans);color:var(--text-primary)}
+  .cft-files span{display:block;font-family:var(--font-sans);color:var(--text-secondary)}
+</style>
+</head>
+<body class="cft">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============================== CHROME ============================== -->
+<header class="top">
+  <div class="in">
+    <a class="logo" href="../index.html"><span class="wm">Djoaniel</span><span class="sq"></span></a>
+    <div class="crumb">
+      <button type="button" class="crumb-t" aria-expanded="false" aria-controls="crumb-l" aria-label="Sections">
+        <span class="n">01 / 03</span><span class="t">Where craft is visible</span><i class="ph ph-caret-down icon-header cv" aria-hidden="true"></i>
+      </button>
+      <ul class="crumb-l" id="crumb-l" hidden>
+        <li><a href="#s01" data-t="Where craft is visible"><span class="n">01</span><span>Where craft is visible</span></a></li>
+        <li><a href="#s02" data-t="Craft 01 — Pre-Trade Check"><span class="n">02</span><span>Craft 01 — Pre-Trade Check</span></a></li>
+        <li><a href="#s03" data-t="The rules the file enforces"><span class="n">03</span><span>The rules the file enforces</span></a></li>
+      </ul>
+    </div>
+    <nav aria-label="Primary">
+      <a href="../index.html">Work</a>
+      <a href="../about.html">About</a>
+      <a href="../colophon.html">Colophon</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================== HERO ============================== -->
+<div class="cs-head" style="padding-top:var(--space-4xl)">
+  <a class="arrow plain" href="../index.html"><i class="ph ph-arrow-left icon-action g" aria-hidden="true"></i> All work</a>
+  <p style="font:var(--mono-label);letter-spacing:.05em;color:var(--text-muted);text-transform:uppercase;margin:var(--space-lg) 0 var(--space-md)">Craft portal · Source files · Direct link only</p>
+  <h1 class="d-hero">You asked to see<br>the <span class="mark">craft.</span></h1>
+  <p class="prose lead">It gets asked for in almost every interview and defined in none of them. So this page defines it, then hands over the working file so you can check the definition against the object.</p>
+  <p class="prose">These are Figma source files, not exported images. Open the layers panel. That is where the answer is.</p>
+
+  <div class="facts" style="margin-top:var(--space-2xl)">
+    <div class="f"><div class="k">What this is</div><div class="v">Working files<small>Components, tokens, prototype</small></div></div>
+    <div class="f"><div class="k">Domain</div><div class="v">Private-banking RM<small>Pre-trade check</small></div></div>
+    <div class="f"><div class="k">Data</div><div class="v">Synthetic<small>No client work reproduced</small></div></div>
+    <div class="f"><div class="k">Access</div><div class="v">Direct link<small>Not listed, not indexed</small></div></div>
+  </div>
+</div>
+
+<!-- ============================== BODY ============================== -->
+<div class="cs-body" style="margin-top:var(--space-5xl)">
+  <main id="main">
+
+    <!-- ===================== 01 ===================== -->
+    <section class="sec" id="s01">
+      <div class="srule"><span class="eb">01 · Where craft is visible</span><span class="ln"></span><span class="sq"></span></div>
+      <h2 class="d-lg">A demo where everything works<br>proves <span class="mark">nothing.</span></h2>
+
+      <p class="prose">Anyone can lay out the happy path. It is the cheapest screen in the file and the one every portfolio leads with. Judgement only becomes visible where the system is under load, where it is wrong, or where it has no good answer available. There are three of those places.</p>
+
+      <div class="cards3" style="margin-top:var(--space-lg)">
+        <div class="cardx"><div class="n">Place 01</div><div class="t">The same object under two loads</div><div class="d">Empty, and then with 1,010 rows behind it. Both states are easy alone. The craft is the delta — what had to change, and what was built so that nothing had to.</div></div>
+        <div class="cardx"><div class="n">Place 02</div><div class="t">The viewer causes the failure</div><div class="d">Not a screenshot of an error. You apply two filters that cannot both be true, and the screen has to explain the contradiction you just created.</div></div>
+        <div class="cardx"><div class="n">Place 03</div><div class="t">The case with no clean answer</div><div class="d">A rule that could not be evaluated. An override that belongs to somebody else. A holding with no market price. Nobody designs these until they have shipped one.</div></div>
+      </div>
+
+      <p class="prose">The file below is built around all three. It is a pre-trade check: the moment a relationship manager places an order and the system decides whether it is allowed to go. I spent five years in that domain. The data is invented and no employer's work is reproduced.</p>
+    </section>
+
+    <!-- ===================== 02 ===================== -->
+    <section class="sec" id="s02">
+      <div class="srule"><span class="eb">02 · Craft 01 — Pre-Trade Check</span><span class="ln"></span><span class="sq"></span></div>
+      <h2 class="d-lg">The point of six frames is <span class="mark">frame&nbsp;five.</span></h2>
+
+      <p class="prose">The journey narrows. It opens on a table of everything and closes on one irreversible act. Frame 05 is the only screen where the user does something they cannot take back, and it is the only screen where the system refuses them for a reason that is not theirs to clear.</p>
+
+      <div class="live" id="craft-01">
+        <div class="live-hd">
+          <span class="live-mk">Live</span>
+          <span class="live-im">The working file. Components, variables, prototype wiring.</span>
+          <span class="ln"></span>
+          <span class="live-note">Several MB &middot; loads on request</span>
+          <span class="btn"><span class="slab" aria-hidden="true"></span>
+            <button type="button" id="cft-open"><i class="ph ph-arrow-square-out icon-action" aria-hidden="true"></i><span>Open the live file</span></button></span>
+        </div>
+
+        <figure class="cft-poster" id="cft-poster">
+          <img src="../assets/craft-01-poster.png"
+               alt="Six frames of the pre-trade check laid out left to right: positions table, filters returning nothing, checks evaluating, checks returned, override drawer, confirmation."
+               width="1600" height="900" loading="lazy" id="cft-img">
+          <figcaption>A still image, on purpose. The Figma embed is several megabytes and needs JavaScript, so it loads only when you ask for it.</figcaption>
+        </figure>
+      </div>
+
+      <ol class="cft-files" style="margin-top:var(--space-xl)">
+        <li><span class="n">01</span><span><b>Positions</b><span>Nulls, stale prices, and one holding with no market price at all. An absence is never drawn as a zero.</span></span></li>
+        <li><span class="n">02</span><span><b>Filters return nothing</b><span>Two filters that contradict. The screen names which two, and offers to remove the one doing the damage rather than clearing the work you meant to keep.</span></span></li>
+        <li><span class="n">03</span><span><b>Checks evaluating</b><span>Two of the checks have answered. The rest have not. A row with no severity has not passed — it has not answered, and it is drawn to say so.</span></span></li>
+        <li><span class="n">04</span><span><b>Checks returned</b><span>Five severities. Two blocks, and one override you are not permitted to use.</span></span></li>
+        <li><span class="n">05</span><span><b>Override drawer</b><span>Reason capture, stated irreversibility, and a second block that is released by Compliance and not by the desk. Clearing your own blocker does not release the order.</span></span></li>
+        <li><span class="n">06</span><span><b>Confirmation</b><span>A record, not a congratulation. It states what is still true after commit, and separates what can be cancelled from what cannot be edited.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- ===================== 03 ===================== -->
+    <section class="sec" id="s03">
+      <div class="srule"><span class="eb">03 · The rules the file enforces</span><span class="ln"></span><span class="sq"></span></div>
+      <h2 class="d-lg">The components are not<br>the <span class="mark">system.</span></h2>
+
+      <p class="prose">A component library is inventory. The system is the set of rules that decide what a component is allowed to do. Each of these is enforced in the file and written into the component description, so the rule travels with the object rather than living in a slide nobody opens.</p>
+
+      <div class="steps" style="margin-top:var(--space-lg)">
+        <div class="step"><div class="n">1</div><div class="t">One hue, one meaning</div><div class="d">Action is navy so that blue can mean advisory and nothing else.</div></div>
+        <div class="step"><div class="n">2</div><div class="t">Colour never carries meaning alone</div><div class="d">The severity chip always carries the word as well as the tint.</div></div>
+        <div class="step"><div class="n">3</div><div class="t">Tabular figures are for columns</div><div class="d">Numbers in a field or a column get the tabular face. Numbers inside a sentence do not.</div></div>
+        <div class="step"><div class="n">4</div><div class="t">State is presence, not greying</div><div class="d">No permission is ever communicated by a dead button.</div></div>
+        <div class="step"><div class="n">5</div><div class="t">Focus is a stroke, not a hue</div><div class="d">2px, so it survives greyscale and it survives colour blindness.</div></div>
+        <div class="step"><div class="n">6</div><div class="t">Selection is not commitment</div><div class="d">Selected has its own token for exactly this reason.</div></div>
+        <div class="step"><div class="n">7</div><div class="t">A disabled control says why</div><div class="d">In the same band, at reading size, not in a tooltip.</div></div>
+        <div class="step"><div class="n">8</div><div class="t">An absence is never a pass</div><div class="d">Stale, Checking and Not run are three different absences and they are drawn three different ways.</div></div>
+        <div class="step"><div class="n">9</div><div class="t">A null is an em dash</div><div class="d">Never a zero. Zero is a number somebody measured.</div></div>
+        <div class="step"><div class="n">10</div><div class="t">Negatives take a minus, not a colour</div><div class="d">Red already means cannot proceed. It cannot also mean down.</div></div>
+      </div>
+
+      <p class="prose">The colour specimen sheet in the file measures contrast on each token's real ground rather than on white, because white is not where most of them are used. One token fails 1.4.3 at 2.6:1. The sheet says so, names it, and states why it is exempt. A palette that reports only its passes is a palette nobody checked.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="in">
+    <div class="z">Created by Djoaniel Hernandez · NN/g #1046866 · <a href="mailto:djoaniel@gmail.com"><i class="ph ph-envelope-simple inl" aria-hidden="true"></i> djoaniel@gmail.com<span class="sr-only"> (opens your email app)</span></a> &middot; <a href="https://www.linkedin.com/in/djoanielhernandez" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a> &middot; <a href="/assets/djoaniel-hernandez-cv.pdf" download="Djoaniel-Hernandez-CV.pdf">R&eacute;sum&eacute;<span class="sr-only"> (PDF, 2 pages, downloads)</span></a></div>
+    <div class="mk">意識</div>
+  </div>
+</footer>
+
+<script src="../assets/eishiki-v3.js"></script>
+<script>
+/* The embed is multi-megabyte and JavaScript-dependent, so it is never the
+   default. The poster is. This swaps one for the other on a deliberate click,
+   and the button remains a real link to the file if the swap is unavailable. */
+(function () {
+  var FILE = 'https://embed.figma.com/design/Yvmj49f0fdl0oAwQAJ6UnD/Craft-01---Pre-Trade-Check?embed-host=djoaniel&footer=false&theme=light';
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('cft-open');
+    var poster = document.getElementById('cft-poster');
+    var img = document.getElementById('cft-img');
+
+    /* The poster may not be exported yet. Say so rather than showing a broken
+       image: a portfolio page with a missing asset on it answers the question
+       before the reviewer has read a word. */
+    if (img) {
+      img.addEventListener('error', function () {
+        var hold = document.createElement('div');
+        hold.className = 'cft-hold';
+        hold.innerHTML = '<div><div class="k">Poster not exported</div>' +
+          '<p>The still image is not in place yet. Use the button above to open the working file directly.</p></div>';
+        poster.replaceChild(hold, img);
+      });
+    }
+
+    if (!btn || !poster) return;
+
+    btn.addEventListener('click', function () {
+      if (poster.dataset.open === '1') return;
+      poster.dataset.open = '1';
+
+      var wrap = document.createElement('div');
+      wrap.className = 'cft-frame';
+
+      var f = document.createElement('iframe');
+      f.src = FILE;
+      f.title = 'Craft 01 — Pre-Trade Check, in Figma';
+      f.setAttribute('loading', 'lazy');
+      f.setAttribute('allowfullscreen', '');
+
+      wrap.appendChild(f);
+      poster.replaceChildren(wrap);
+
+      var label = btn.querySelector('span');
+      if (label) label.textContent = 'File loaded';
+      btn.disabled = true;
+    });
+  });
+})();
+</script>
+</body>
+</html>

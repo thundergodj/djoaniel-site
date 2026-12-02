@@ -187,3 +187,83 @@ back into the repo root to look at it, and do not commit it.
 
 Still local and gitignored: `tmp/` (15 MB of render scratch) and `output/`
 (1.8 MB; the CV ships from `assets/`).
+
+---
+
+## Prepared push — the craft portal (2026-09-18)
+
+Two paths changed. Everything else `git status` reports is the CRLF phantom:
+`git diff --ignore-cr-at-eol --stat` shows `robots.txt | 4 ++++` and nothing else.
+Stage by name. Never `git add -A` here.
+
+**New:** `craft/index.html` — the hidden portal. `cleanUrls` serves it at `/craft`.
+**Changed:** `robots.txt` — four lines adding `Disallow: /craft`.
+
+The page carries `noindex, nofollow` itself, it is absent from `sitemap.xml`, and
+nothing in the nav links to it. Three locks, because robots.txt alone is a request
+and not an instruction.
+
+```
+git add craft/index.html robots.txt
+git commit -m "Add the craft portal at /craft, hidden and noindexed"
+git push
+```
+
+### Before you push
+
+The poster is not exported yet. `craft/index.html` expects
+`assets/craft-01-poster.png` and the page handles its absence — the image's error
+handler swaps in a bordered notice and the button still opens the Figma file. So
+the page is safe to ship without it, but it is not finished without it.
+
+Export the board as a single 1600px-wide PNG, save it to `assets/craft-01-poster.png`,
+and add it to the same commit.
+
+### Check before committing
+
+Run `.\serve.bat` and open `http://localhost:8000/craft/`. Three things to look at:
+
+1. The left edge. The logo, the H1 and the section rules all track `--csmax`. If
+   they disagree, the chrome is reading `--outer`.
+2. The `.live` band at section 02. The poster fills the band; nothing inside it
+   declares its own outer padding, so `padL` and `padR` should both read 24.
+3. Click **Open the live file**. The iframe should replace the poster in place
+   without moving the page, and the button should read "File loaded" and go inert.
+
+---
+
+## Prepared push — deslop pass (2026-12-02)
+
+Three tells taken out, site-wide. Originals are in
+`../_archive/2026-12-02-pre-deslop/`. Every edited file was rendered and checked
+before it was written here; the homepage geometry is unchanged at 1024, 1280,
+1366 and 1920 (no scroll, card feet aligned).
+
+1. **Instrument Serif is out of the display role.** `--font-display` now points at
+   Radio Canada, weighted by a new `--display-weight:600` token. The serif is no
+   longer loaded on any page except `colophon.html`, which keeps its 24px floor
+   test as the record, and `type-lock.html`, which is untouched. The colophon's
+   §01 copy, README and the debug panel's font readout say the same thing.
+2. **The `//` prefix is gone** from the six case-study kickers, the craft portal
+   kicker, the OG plate, and the `.mono-note` captions.
+3. **Nine headings rewritten.** Two-word fragment pairs became single sentences
+   that fit in two lines at 1440, and "the real deliverable" lost "real".
+
+`assets/og.png` is re-exported from `og.html`. The old one still carried the
+retired "Sixteen years of heads-up displays" thesis.
+
+Impeccable `overused-font`: 12 → 3. The three left are the colophon floor test,
+`type-lock.html`, and the accessibility lab's client-UI specimen (quarantined
+on purpose).
+
+`craft/index.html` was edited too, but it is still untracked and waiting on the
+poster, so it stays out of this commit. It goes in with the craft push above.
+
+```
+git add assets/eishiki-v3.css assets/local-debug.js assets/og.png index.html about.html colophon.html og.html README.md work/accessibility-lab.html work/no-value.html work/sarisari-snaps.html work/sarisari-studio.html work/tessa.html work/unhappy-path.html
+git commit -m "Retire Instrument Serif for Radio Canada 600, drop the // kicker, rewrite fragment headings"
+git push
+```
+
+LinkedIn caches link previews. After the push, run the homepage URL through
+linkedin.com/post-inspector once so the new card replaces the old one.
