@@ -267,3 +267,36 @@ git push
 
 LinkedIn caches link previews. After the push, run the homepage URL through
 linkedin.com/post-inspector once so the new card replaces the old one.
+
+---
+
+## Prepared push — three typographic voices (2026-12-05)
+
+Supersedes the unpushed "Instrument Serif restored" section. Live is still
+`4975387` (Radio Canada 600 display); this goes straight to the new system.
+
+- **Archivo** — structure: titles 800, headings and wordmark 700, component
+  titles 600, interface text 400–600. Token `--font-structure`.
+- **Source Serif 4** — narrative: prose 18px, lead 21px, asides and card claims
+  14–15px, 600 and true italic for emphasis, optical size automatic. Token
+  `--font-narrative`.
+- **IBM Plex Mono** — instrumentation, specs unchanged. Token `--font-instrument`.
+- Radio Canada and Instrument Serif now load only on `colophon.html`, for the
+  historical floor test. Colophon §01 is rewritten to match.
+- Seven inline kicker styles became one `.kicker` class; the uppercase
+  pagination titles lost their uppercase (the case rule); `assets/og.png`
+  re-exported.
+
+Originals: `../_archive/2026-12-05-pre-typeset/`. Every file below was rendered
+at 320, 375, 768, 1024 and 1440 wide, at 200% zoom, and with Google Fonts
+blocked. No horizontal overflow; the homepage still fits 1280×720 to 1920×1080
+with card feet aligned and every card claim on two lines.
+
+```
+git add README.md about.html colophon.html craft/index.html index.html og.html assets/eishiki-v3.css assets/local-debug.css assets/local-debug.js assets/og.png work/accessibility-lab.html work/no-value.html work/sarisari-snaps.html work/sarisari-studio.html work/tessa.html work/unhappy-path.html PUSH.md
+git commit -m "Three voices: Archivo structure, Source Serif 4 narrative, Plex Mono instrumentation"
+git push
+```
+
+`craft/index.html` is tracked now (it went out in `4975387`), so it is in this
+commit. Re-run the homepage through linkedin.com/post-inspector after the push.

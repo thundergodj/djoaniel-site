@@ -17,7 +17,7 @@
   background:var(--paper,#F7F6F2);
   color:var(--text-primary,#090909);
   box-shadow:4px 4px 0 rgba(9,9,9,.16);
-  font-family:var(--font-mono,ui-monospace,"SFMono-Regular",Consolas,monospace);
+  font-family:var(--font-instrument,ui-monospace,"SFMono-Regular",Consolas,monospace);
 }
 .debug-accent[open]{display:flex;flex-direction:column}
 .debug-accent:not([open]){width:auto;min-width:218px}
@@ -73,7 +73,7 @@
   margin:0;
   padding:0 0 8px;
   color:var(--text-muted,#666660);
-  font:500 9.5px/1.2 var(--font-mono,ui-monospace,monospace);
+  font:500 9.5px/1.2 var(--font-instrument,ui-monospace,monospace);
   letter-spacing:.08em;
   text-transform:uppercase;
 }
@@ -163,7 +163,7 @@
 }
 .debug-contrast div{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .debug-contrast span{color:var(--text-muted,#666660);font-size:9.5px}
-.debug-contrast code{font:600 9.5px/1.2 var(--font-mono,ui-monospace,monospace);white-space:nowrap}
+.debug-contrast code{font:600 9.5px/1.2 var(--font-instrument,ui-monospace,monospace);white-space:nowrap}
 
 .debug-session p{
   margin:0 0 9px;
@@ -180,7 +180,7 @@
   background:var(--white,#FFF);
   color:var(--text-primary,#090909);
   cursor:pointer;
-  font:500 9.5px/1.2 var(--font-mono,ui-monospace,monospace);
+  font:500 9.5px/1.2 var(--font-instrument,ui-monospace,monospace);
   letter-spacing:.02em;
 }
 .debug-actions button:hover{border-color:var(--ink-700,#3E3E3A);color:var(--text-primary,#090909)}

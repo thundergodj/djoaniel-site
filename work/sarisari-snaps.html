@@ -17,7 +17,7 @@
 <meta name="description" content="How a rough Mt. Pulag prototype became a nine-format magnetic photo-frame system through print failures, fit tests, colour elimination, and parametric geometry.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Radio+Canada:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
 <link rel="stylesheet" href="../assets/eishiki-v3.css">
@@ -48,14 +48,14 @@
   margin-top:var(--space-lg);padding:var(--space-md) 0;border-top:var(--border-hair);border-bottom:var(--border-hair)
 }
 .origin-note .k{font:var(--mono-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--text-muted)}
-.origin-note p{margin:0;max-width:64ch;font-family:var(--font-display);font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.2}
+.origin-note p{margin:0;max-width:64ch;font-family:var(--font-narrative);font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.4;}
 .decision-log{display:grid;margin-top:var(--space-lg);border-top:var(--border-hair)}
 .decision{
   display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--space-md);
   padding:14px 0;border-bottom:var(--border-hair)
 }
 .decision .k{font:var(--mono-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--text-muted)}
-.decision .v{font-size:15px;line-height:1.55;color:var(--text-body)}
+.decision .v{color:var(--text-body);font:var(--text-narrative-sm);}
 .system-board{
   display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr);
   gap:var(--space-xl);align-items:center;margin-top:var(--space-xl);
@@ -83,8 +83,8 @@
 .formula{display:grid;gap:0;border-top:var(--border-hair)}
 .formula .r{display:grid;grid-template-columns:145px 1fr;gap:var(--space-sm);padding:10px 0;border-bottom:var(--border-hair)}
 .formula .k{font:var(--mono-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--text-muted)}
-.formula .v{font-family:var(--font-mono);font-size:13px;color:var(--text-primary)}
-.formula .plain{font-family:var(--font-sans)}
+.formula .v{font-family:var(--font-instrument);font-size:13px;color:var(--text-primary)}
+.formula .plain{font-family:var(--font-structure)}
 .sku-system{list-style:none;padding:0;margin:var(--space-xl) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-sm)}
 .sku{
   display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;
@@ -98,7 +98,7 @@
 .sku .name{font-weight:600;line-height:1.1;color:var(--text-primary)}
 .sku .meta{margin-top:4px;font:var(--mono-caption);letter-spacing:var(--track-caption);color:var(--text-muted)}
 .thesis{margin:var(--space-xl) 0 0;padding:var(--space-lg) 0;border-top:2px solid var(--text-primary);border-bottom:2px solid var(--text-primary)}
-.thesis .statement{margin:0;font-family:var(--font-display);font-size:clamp(2rem,4.4vw,4rem);line-height:1.02;letter-spacing:-.022em}
+.thesis .statement{margin:0;font-family:var(--font-structure);font-size:clamp(1.6rem,3.1vw,2.75rem);line-height:1.08;letter-spacing:var(--track-display);font-weight:var(--weight-heading);}
 .thesis .statement span{display:block}
 .thesis .by{margin-top:var(--space-sm);font:var(--mono-caption);letter-spacing:var(--track-caption);text-transform:uppercase;color:var(--text-muted)}
 .palette-final{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--space-xs);margin-top:var(--space-lg)}
@@ -109,9 +109,9 @@
 .rules4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm);margin-top:var(--space-lg)}
 .rule-card{padding:var(--space-md);border:var(--border-hair);background:var(--surface-card-25)}
 .rule-card .n{font:var(--mono-caption);letter-spacing:var(--track-caption);color:var(--text-muted)}
-.rule-card .t{margin-top:var(--space-lg);font-family:var(--font-display);font-size:1.7rem;line-height:1}
+.rule-card .t{margin-top:var(--space-lg);font-family:var(--font-structure);font-size:1.35rem;line-height:1.15;font-weight:var(--weight-heading);letter-spacing:var(--track-heading);}
 .rule-card .d{margin-top:8px;font-size:14px;line-height:1.5;color:var(--text-body)}
-.closing{margin-top:var(--space-xl);font-family:var(--font-display);font-size:clamp(1.65rem,3vw,2.5rem);line-height:1.15;max-width:28ch}
+.closing{margin-top:var(--space-xl);font-family:var(--font-narrative);font-size:clamp(1.4rem,2.5vw,2.1rem);line-height:1.25;max-width:28ch}
 @media(max-width:860px){
   .system-board{grid-template-columns:1fr;padding:var(--space-md)}
   .sku-system{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -182,7 +182,7 @@
 
 <div class="cs-head" style="padding-top:var(--space-4xl)">
   <a class="arrow plain" href="../index.html"><i class="ph ph-arrow-left icon-action g" aria-hidden="true"></i> All work</a>
-  <p style="font:var(--mono-label);letter-spacing:.05em;color:var(--text-muted);text-transform:uppercase;margin:var(--space-lg) 0 var(--space-md)">Case study 04 &middot; Physical product &middot; Parametric system</p>
+  <p class="kicker">Case study 04 &middot; Physical product &middot; Parametric system</p>
   <h1 class="d-hero" style="view-transition-name:vt-sarisari">Nine frames from one rule that puts <span class="mark">the photograph first.</span></h1>
   <p class="prose lead">SariSari Snaps began as a rough grey print carried up Mt. Pulag. Print failures, fit tests, colour trials, and one shared OpenSCAD model turned it into a magnetic photo-frame system with nine formats.</p>
 
@@ -263,7 +263,7 @@
         </div>
       </div>
       <div>
-        <p style="font:var(--mono-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--text-muted);margin:0 0 var(--space-md)">What stays fixed</p>
+        <p class="kicker" style="margin:0 0 var(--space-md)">What stays fixed</p>
         <div class="formula">
           <div class="r"><span class="k">Photo pocket</span><span class="v plain">One fixed square module</span></div>
           <div class="r"><span class="k">Spacing</span><span class="v plain">One shared gap rule</span></div>

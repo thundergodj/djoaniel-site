@@ -17,7 +17,7 @@
 <meta name="description" content="How six retail page templates exposed the need for a component-and-state library — shown through three live recreations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Radio+Canada:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
 <link rel="stylesheet" href="../assets/eishiki-v3.css">
@@ -87,7 +87,7 @@
    recreation is either evidence or noise. */
 .atb{background:var(--white);border-top:1px solid var(--b-line);
   box-shadow:0 -10px 22px -12px rgba(9,9,9,.22);
-  font-family:var(--font-sans);color:var(--b-dusk)}
+  font-family:var(--font-structure);color:var(--b-dusk)}
 .atb .row{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(190px,260px);
   gap:var(--space-md);align-items:center;padding:14px 16px}
 @media(max-width:860px){.atb .row{grid-template-columns:1fr;gap:var(--space-xs)}}
@@ -111,7 +111,7 @@
 .atb .sz.err{border-color:var(--b-error);color:var(--b-error)}
 
 .atb .cta{width:100%;padding:14px 18px;border:1px solid var(--b-slab);background:var(--b-slab);
-  color:#fff;font-family:var(--font-sans);font-size:12.5px;font-weight:600;letter-spacing:.09em;
+  color:#fff;font-family:var(--font-structure);font-size:12.5px;font-weight:600;letter-spacing:.09em;
   text-transform:uppercase;cursor:pointer;text-align:center;line-height:1.2}
 .atb[data-state="nosize"] .cta{background:var(--white);color:var(--b-slab)}
 
@@ -169,7 +169,7 @@
 /* ==================================================================
    02 · PLP FILTER ROW — the max-load stress test
    ================================================================== */
-.plp{font-family:var(--font-sans);color:var(--b-dusk);background:var(--white)}
+.plp{font-family:var(--font-structure);color:var(--b-dusk);background:var(--white)}
 .plp .hdr{display:flex;align-items:baseline;gap:14px;padding:17px 20px;
   border-bottom:0.667px solid var(--b-line)}
 .plp .hdr .t{font-size:22px;font-weight:650;line-height:1.25}
@@ -254,9 +254,9 @@
 .ctl{border-top:var(--border-hair);padding-top:var(--space-md)}
 .ctl .sc{font:var(--mono-label);letter-spacing:var(--track-label);text-transform:uppercase;
   color:var(--accent)}
-.ctl .nm{display:block;font-family:var(--font-sans);font-size:15px;font-weight:600;
+.ctl .nm{display:block;font-family:var(--font-structure);font-size:15px;font-weight:600;
   line-height:1.3;color:var(--text-primary);margin:6px 0 3px}
-.ctl .hp{font-family:var(--font-sans);font-size:13px;line-height:1.5;
+.ctl .hp{font-family:var(--font-structure);font-size:13px;line-height:1.5;
   color:var(--text-muted);margin:0}
 /* The track is capped. It ran the full band before — 752px of travel for
    32 discrete stops, with the minus and the plus parked 752px apart, so
@@ -266,7 +266,7 @@
   max-width:520px}
 .sl input[type=range]{flex:1;height:24px;accent-color:var(--accent);cursor:pointer}
 .stp{width:30px;height:30px;flex:none;border:var(--border-solid);background:var(--white);
-  font-family:var(--font-mono);font-size:15px;font-weight:600;color:var(--text-primary);
+  font-family:var(--font-instrument);font-size:15px;font-weight:600;color:var(--text-primary);
   cursor:pointer;line-height:1;padding:0}
 .stp:hover{border-color:var(--ink-700);color:var(--text-primary)}
 /* Ticks name the two counts worth knowing: a plausible session and max
@@ -299,7 +299,7 @@
 .sr .tx{flex:1}
 button.tg{flex:none;margin-top:3px;width:52px;height:24px;border:var(--border-solid);
   background:var(--white);position:relative;cursor:pointer;padding:0;overflow:hidden;
-  font-family:var(--font-mono);font-size:9px;font-weight:600;letter-spacing:0.04em;
+  font-family:var(--font-instrument);font-size:9px;font-weight:600;letter-spacing:0.04em;
   color:var(--text-muted);
   transition:background var(--dur-fast) linear,border-color var(--dur-fast) linear}
 button.tg::before{content:'OFF';position:absolute;top:0;right:0;width:30px;height:100%;
@@ -314,7 +314,7 @@ button.tg[aria-pressed="true"]::after{transform:translateX(28px);background:var(
 /* ==================================================================
    03 · HOMEPAGE TEMPLATE — populated vs. unpopulated
    ================================================================== */
-.hpg{background:var(--white);padding:14px;display:grid;gap:12px;font-family:var(--font-sans)}
+.hpg{background:var(--white);padding:14px;display:grid;gap:12px;font-family:var(--font-structure)}
 .hpg .band{display:grid;place-items:center;text-align:center;border:0.667px solid var(--b-line);
   min-height:104px;padding:16px;color:var(--b-dusk)}
 .hpg .band .ttl{font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
@@ -360,7 +360,7 @@ button.tg[aria-pressed="true"]::after{transform:translateX(28px);background:var(
 .fields{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
 @media(max-width:900px){.fields{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.fields{grid-template-columns:1fr}}
-.fcell{background:var(--white);padding:var(--space-md) 15px;font-family:var(--font-sans)}
+.fcell{background:var(--white);padding:var(--space-md) 15px;font-family:var(--font-structure)}
 /* Caption reserves two lines whether it needs them or not. "EMPTY-FIELD
    HIGHLIGHT" measures ~167px; the cell's content box drops under that
    between 1101 and 1166px viewport (rail still in, band at its narrowest),
@@ -398,10 +398,10 @@ button.tg[aria-pressed="true"]::after{transform:translateX(28px);background:var(
 @media(max-width:760px){.rule.job{grid-template-columns:1fr}}
 .rule.job .sw{display:flex;align-items:center;gap:11px}
 .rule.job .sw i{width:30px;height:30px;flex:none;border:0.667px solid rgba(9,9,9,.14);display:block}
-.rule.job .sw .nm{font-family:var(--font-sans);font-size:14px;font-weight:600;line-height:1.2}
+.rule.job .sw .nm{font-family:var(--font-structure);font-size:14px;font-weight:600;line-height:1.2}
 /* hex is site-voice data, not client artwork — muted, not faint (2.78 → 5.34:1) */
 .rule.job .sw .hx{font:var(--mono-data);letter-spacing:var(--track-data);color:var(--text-muted)}
-.rule.job .jb{font-family:var(--font-sans);font-size:14px;line-height:1.55;color:var(--text-body)}
+.rule.job .jb{color:var(--text-body);font:var(--text-narrative-sm);}
 .rule.job .tg{font:var(--mono-label);letter-spacing:var(--track-label);text-transform:uppercase;
   color:var(--text-muted);text-align:right}
 @media(max-width:760px){.rule.job .tg{text-align:left}}
@@ -418,7 +418,7 @@ button.tg[aria-pressed="true"]::after{transform:translateX(28px);background:var(
 @media(max-width:700px){.ledger .r{grid-template-columns:1fr;gap:6px}}
 .ledger .k{font:var(--mono-label);letter-spacing:var(--track-label);text-transform:uppercase;
   color:var(--text-muted)}
-.ledger .v{font-family:var(--font-sans);font-size:14.5px;line-height:1.6;color:var(--text-body)}
+.ledger .v{color:var(--text-body);font:var(--text-narrative-sm);}
 .ledger .v b{font-weight:600;color:var(--text-primary)}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -475,7 +475,7 @@ button.tg[aria-pressed="true"]::after{transform:translateX(28px);background:var(
 <!-- ============================== HERO ============================== -->
 <div class="cs-head" style="padding-top:var(--space-4xl)">
   <a class="arrow plain" href="../index.html"><i class="ph ph-arrow-left icon-action g" aria-hidden="true"></i> All work</a>
-  <p style="font:var(--mono-label);letter-spacing:.05em;color:var(--text-muted);text-transform:uppercase;margin:var(--space-lg) 0 var(--space-md)">Case study 06 &middot; Retail commerce &middot; Design system</p>
+  <p class="kicker">Case study 06 &middot; Retail commerce &middot; Design system</p>
   <h1 class="d-hero" style="view-transition-name:vt-unhappy">The unhappy<br><span class="mark">path</span></h1>
   <p class="prose lead">A US activewear retailer commissioned six page templates. What broke was not layout but
     <button type="button" class="term" data-tip-label="State" data-tip="A state is what a component looks like once reality gets to it: nothing selected, everything selected, sold out, loading, empty, too long, too many. The happy path is one state out of a dozen.">state</button>:

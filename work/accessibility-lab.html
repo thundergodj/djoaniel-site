@@ -17,7 +17,7 @@
 <meta name="description" content="A live reconstruction of the inspection sheet Djoaniel built for Avaloq: up to ten selected WCAG 2.2 AA criteria per surface, across five surfaces and one inherited platform pass.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Radio+Canada:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
 <link rel="stylesheet" href="../assets/eishiki-v3.css">
@@ -86,9 +86,9 @@
 .surf:last-child{border-right:0}
 .surf:not([disabled]):hover{background:rgba(255,255,255,.55)}
 .surf.on{background:var(--white);border-top-color:var(--accent)}
-.surf .n{flex:none;font-family:var(--font-mono);font-size:12px;font-weight:500;
+.surf .n{flex:none;font-family:var(--font-instrument);font-size:12px;font-weight:500;
   letter-spacing:0.02em;color:var(--text-muted)}
-.surf .t{font-family:var(--font-sans);font-weight:700;font-size:13.5px;line-height:1.25;
+.surf .t{font-family:var(--font-structure);font-weight:var(--weight-subhead);font-size:13.5px;line-height:1.25;
   color:var(--text-primary)}
 .surf.on .n{color:var(--accent)}
 .surf .s{justify-self:end;font:var(--text-label);
@@ -183,7 +183,7 @@
   letter-spacing:0.04em;text-transform:uppercase;font-weight:600;margin-top:11px}
 .leg dt:first-of-type{margin-top:4px}
 .leg dt i{width:9px;height:9px;flex:none;font-style:normal;display:block}
-.leg dd{margin:3px 0 0 17px;font-family:var(--font-sans);font-size:12.5px;
+.leg dd{margin:3px 0 0 17px;font-family:var(--font-structure);font-size:12.5px;
   line-height:1.45;color:var(--text-muted)}
 .leg .l-ok{color:var(--ok-ink)}   .leg .l-ok i{background:var(--data-ok)}
 .leg .l-no{color:var(--no-ink)}   .leg .l-no i{background:var(--data-null)}
@@ -358,14 +358,14 @@
   text-transform:uppercase;color:var(--text-muted)}
 .ctl .sc b{font-weight:500;color:var(--text-primary)}
 .ctl .pr{color:var(--state-operator-ink);font-weight:600}
-.ctl .nm{display:block;font-family:var(--font-sans);font-weight:700;font-size:13.5px;
+.ctl .nm{display:block;font-family:var(--font-structure);font-weight:var(--weight-subhead);font-size:13.5px;
   line-height:1.3;color:var(--text-primary);margin:5px 0 3px}
 .ctl .aff{display:block;margin:0 0 5px;padding-left:7px;border-left:2px solid var(--text-muted);
   font:var(--mono-label);line-height:1.35;letter-spacing:var(--track-label);
   text-transform:uppercase;color:var(--text-muted)}
 .ctl .aff.sr{border-left-color:var(--state-operator);color:var(--state-operator-ink)}
 .ctl .aff.both{border-left-color:var(--accent)}
-.ctl .hp{font-family:var(--font-sans);font-size:12px;line-height:1.45;
+.ctl .hp{font-family:var(--font-structure);font-size:12px;line-height:1.45;
   color:var(--text-muted);margin:0}
 .ctl .sub{margin-top:10px}
 .ctl .sn{display:block;font:var(--mono-label);letter-spacing:var(--track-label);
@@ -375,12 +375,12 @@
 .sl{display:flex;align-items:center;gap:8px;margin-top:9px}
 .sl input[type=range]{flex:1;height:24px;accent-color:var(--accent);cursor:pointer}
 .stp{width:30px;height:30px;flex:none;border:var(--border-solid);background:var(--white);
-  font-family:var(--font-mono);font-size:15px;font-weight:600;color:var(--text-primary);
+  font-family:var(--font-instrument);font-size:15px;font-weight:600;color:var(--text-primary);
   cursor:pointer;line-height:1;padding:0}
 .stp:hover{border-color:var(--ink-700);color:var(--text-primary)}
 /* The readout has to survive a 300px column without wrapping — a measured
    ratio that breaks across two lines stops reading as one number. */
-.ro{display:flex;align-items:center;gap:7px;margin-top:7px;font-family:var(--font-mono)}
+.ro{display:flex;align-items:center;gap:7px;margin-top:7px;font-family:var(--font-instrument)}
 .ro .sw{width:12px;height:12px;flex:none;border:0.667px solid var(--border-default);display:block}
 .ro .v{flex:none;font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--text-primary)}
 .ro .q{flex:0 1 auto;min-width:0;font-size:11px;letter-spacing:0.03em;color:var(--text-muted);
@@ -402,7 +402,7 @@
 .sr .tx{flex:1}
 button.tg{flex:none;margin-top:3px;width:52px;height:24px;border:var(--border-solid);
   background:var(--white);position:relative;cursor:pointer;padding:0;overflow:hidden;
-  font-family:var(--font-mono);font-size:9px;font-weight:600;letter-spacing:0.04em;
+  font-family:var(--font-instrument);font-size:9px;font-weight:600;letter-spacing:0.04em;
   color:var(--text-muted);
   transition:background var(--dur-fast) linear,border-color var(--dur-fast) linear}
 button.tg::before{content:'OFF';position:absolute;top:0;right:0;width:30px;height:100%;
@@ -430,12 +430,12 @@ button.tg[aria-pressed="true"]::after{transform:translateX(28px);background:var(
 /* the overall pill sits on the inverse header — light inks, not the light-surface set */
 .audit .hd .ovl.b-ok{background:rgba(150,200,168,.16);color:rgb(154,214,178)}
 .audit .hd .ovl.b-no{background:rgba(232,132,124,.16);color:rgb(240,150,142)}
-.ar .cn{font-family:var(--font-sans);font-weight:700;font-size:13px;line-height:1.3;
+.ar .cn{font-family:var(--font-structure);font-weight:var(--weight-subhead);font-size:13px;line-height:1.3;
   color:var(--text-primary)}
-.ar .cn i{font-style:normal;font-family:var(--font-mono);font-weight:400;font-size:11.5px;
+.ar .cn i{font-style:normal;font-family:var(--font-instrument);font-weight:400;font-size:11.5px;
   color:var(--text-muted);margin-left:6px;letter-spacing:0.02em}
 .ar.no .cn{color:var(--data-null)}
-.ar .cd{font-family:var(--font-sans);font-size:12px;line-height:1.45;
+.ar .cd{font-family:var(--font-structure);font-size:12px;line-height:1.45;
   color:var(--text-muted);margin:3px 0 0}
 .ar.inh{background:rgba(var(--accent-rgb),.022)}
 
@@ -457,7 +457,7 @@ button.tg[aria-pressed="true"]::after{transform:translateX(28px);background:var(
 .inhhd::-webkit-details-marker{display:none}
 .inhhd:hover{background:rgba(var(--accent-rgb),.085)}
 .inhgrp[open] .inhhd{border-bottom:var(--border-hair)}
-.inhhd .ct{font-family:var(--font-mono);font-weight:600;font-size:12px;
+.inhhd .ct{font-family:var(--font-instrument);font-weight:600;font-size:12px;
   background:rgba(var(--accent-rgb),.10);padding:2px 6px;flex:none}
 .inhhd .cv{margin-left:auto;flex:none;font-size:var(--icon-action-size);
   letter-spacing:0.04em;transition:transform var(--dur-fast) var(--ease-snap)}
@@ -535,7 +535,7 @@ table.tb th{text-align:left;font-family:var(--ui-sans);font-size:11.5px;font-wei
 table.tb td{padding:9px;border-bottom:var(--border-hair);vertical-align:middle}
 table.tb tr:last-child td{border-bottom:0}
 /* the one authentic mono: identifiers really are set this way in trading UIs */
-table.tb .isin{font-family:var(--font-mono);font-size:11.5px;opacity:.6;display:block;margin-top:2px}
+table.tb .isin{font-family:var(--font-instrument);font-size:11.5px;opacity:.6;display:block;margin-top:2px}
 
 /* status chip */
 .ch{position:relative;display:inline-flex;align-items:center;gap:6px;font-family:var(--ui-sans);
@@ -601,7 +601,7 @@ table.tb .isin{font-family:var(--font-mono);font-size:11.5px;opacity:.6;display:
   padding:11px 13px;margin:var(--space-sm) 14px var(--space-sm);min-height:58px}
 .srs .k{display:block;font:var(--text-label);letter-spacing:0.04em;text-transform:uppercase;
   color:var(--state-operator);margin-bottom:7px}
-.srs output{display:block;font-family:var(--font-mono);font-size:12.5px;line-height:1.6;
+.srs output{display:block;font-family:var(--font-instrument);font-size:12.5px;line-height:1.6;
   color:var(--white)}
 .srs .hint{color:var(--ink-400);font-style:italic}
 .srs .bad{color:rgb(232,132,124)}
@@ -672,7 +672,7 @@ table.tb .isin{font-family:var(--font-mono);font-size:11.5px;opacity:.6;display:
      ================================================================== -->
 <div class="cs-head" style="padding-top:var(--space-4xl)">
   <a class="arrow plain" href="../index.html"><i class="ph ph-arrow-left icon-action g" aria-hidden="true"></i> All work</a>
-  <p style="font:var(--mono-label);letter-spacing:.05em;color:var(--text-muted);text-transform:uppercase;margin:var(--space-lg) 0 var(--space-md)">Case study 02 · Accessibility governance · Avaloq</p>
+  <p class="kicker">Case study 02 · Accessibility governance · Avaloq</p>
   <h1 class="d-hero" style="view-transition-name:vt-access">Break It<br>Yourself</h1>
 
   <!-- ==================================================================

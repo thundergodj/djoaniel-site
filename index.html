@@ -17,14 +17,15 @@
 <meta name="description" content="Djoaniel Hernandez takes problems nobody has defined — a null-value standard across a private-wealth platform, an audit method regulation didn't supply, an order process living in a chat thread — finds the rule underneath, and builds it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Radio+Canada:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
 <style>
 /* ============================================================
    EISHIKI v3 tokens — palette and type locked.
-   CHANGE: Instrument Sans removed entirely. Instrument Serif
-   carried display until 2026-12-02. Radio Canada 600 does now.
+   2026-12-05: three voices. Archivo for structure (wordmark, titles,
+   nav), Source Serif 4 for the thesis and card claims, Plex Mono for
+   labels and data.
    ============================================================ */
 :root{
   --ink-900:rgb(9,9,9);
@@ -53,9 +54,10 @@
   --text-muted:var(--ink-600);
   --text-faint:var(--ink-500);
 
-  --font-display:var(--font-sans);--display-weight:600;
-  --font-sans:"Radio Canada",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --font-structure:"Archivo",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-narrative:"Source Serif 4","Source Serif Pro",Georgia,Cambria,serif;
+  --font-instrument:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --weight-heading:700;--track-heading:-.006em;
 
   --hair:0.667px solid var(--line);
   --gap:12px;
@@ -85,7 +87,7 @@
 html,body{height:100%}
 body{
   margin:0;overflow:hidden;background:var(--paper);color:var(--text-primary);
-  font-family:var(--font-sans);-webkit-font-smoothing:antialiased;
+  font-family:var(--font-structure);font-synthesis:none;-webkit-font-smoothing:antialiased;
 }
 .page{
   height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);
@@ -94,9 +96,9 @@ body{
 
 /* ================= HEADER — name, thesis, nothing else ================= */
 header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;flex:none}
-/* Wordmark is Radio Canada — the only place the body face goes display-scale. */
+/* Wordmark is Archivo 700, the structure voice at its largest. */
 .wm{
-  font-family:var(--font-sans);font-weight:700;
+  font-family:var(--font-structure);font-weight:700;
   font-size:clamp(42px,7.1vh,98px);line-height:.88;letter-spacing:-.035em;
   margin:0 0 clamp(6px,1.1vh,14px);text-transform:uppercase;
 }
@@ -119,11 +121,10 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap
   0%{background:rgba(var(--state-operator-rgb),.16)}
   100%{background:transparent}
 }
-/* Was clamp(17px,…) — which put Instrument Serif at 19px on a 768px
-   laptop, well under its own 24px floor. The floor is the clamp minimum. */
+/* The thesis is an argument, so it is narrative: Source Serif 4. */
 .thesis{
-  font-family:var(--font-display);font-size:clamp(24px,2.9vh,32px);
-  line-height:1.22;letter-spacing:-.012em;margin:0;max-width:34ch;color:var(--text-primary);
+  font-family:var(--font-narrative);font-size:clamp(20px,2.55vh,27px);
+  line-height:1.3;margin:0;max-width:34ch;color:var(--text-primary);
 }
 .mark{
   background-image:linear-gradient(transparent 60%,rgba(var(--accent-rgb),.19) 60%,rgba(var(--accent-rgb),.19) 93%,transparent 93%);
@@ -136,7 +137,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap
    address runs off the right edge on a 375px phone. */
 nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding-bottom:4px}
 nav a{
-  font-family:var(--font-mono);font-size:12.5px;letter-spacing:0.04em;text-transform:uppercase;
+  font-family:var(--font-instrument);font-size:12.5px;letter-spacing:0.04em;text-transform:uppercase;
   color:var(--text-muted);text-decoration:none;transition:color .16s var(--ease);
 }
 nav a:hover{color:var(--text-primary)}
@@ -189,7 +190,7 @@ a.card:focus-visible::before{transform:scaleX(1);background:var(--accent)}
 /* --- card foot --- */
 .ft{padding:clamp(9px,1.5vh,15px) clamp(11px,1.4vw,16px);display:grid;gap:7px}
 .cat{
-  font-family:var(--font-mono);font-size:12.5px;letter-spacing:0.04em;text-transform:uppercase;
+  font-family:var(--font-instrument);font-size:12.5px;letter-spacing:0.04em;text-transform:uppercase;
   color:var(--text-muted);display:flex;align-items:center;gap:8px;min-width:0;
 }
 .cat i{width:6px;height:6px;background:var(--accent);font-style:normal;flex:none}
@@ -202,23 +203,20 @@ a.card:focus-visible::before{transform:scaleX(1);background:var(--accent)}
    wrap in the single-column layout, where the feet no longer align by
    design; there the dot goes top-aligned so it reads as a marker, not as
    a bullet floating mid-paragraph. */
-/* Serif promoted from 24-30 to 28-36. At the old scale Instrument Serif
-   sat at the very floor of its range beside a dense mono table, and read
-   as underpowered rather than as the display voice. Same face, more
-   authority. The 28px minimum still clears the type lock's 24px floor. */
+/* Card titles: Archivo 700. Sized against glyph width, not carried over
+   from the serif — the same six titles keep one line each. */
 .ct{
-  font-family:var(--font-display);font-weight:var(--display-weight);
-  font-size:clamp(28px,3.1vh,36px);line-height:1.02;
-  letter-spacing:-.022em;margin:0;transition:color .16s var(--ease);
-  font-synthesis-weight:none;-webkit-font-smoothing:subpixel-antialiased;
+  font-family:var(--font-structure);font-weight:var(--weight-heading);
+  font-size:clamp(22px,2.6vh,29px);line-height:1.05;
+  letter-spacing:var(--track-heading);margin:0;transition:color .16s var(--ease);
 }
 /* The arming line carries hover. The title stays ink; focus is the blue outline. */
 /* Claims are kept short enough for two lines at the narrow two-column
    measure. min-height reserves both lines so the six card feet align
    even where one runs short. */
-.cd{font-size:clamp(14px,1.7vh,16px);line-height:1.5;color:var(--text-body);margin:0;
+.cd{font-size:clamp(14px,1.8vh,17px);line-height:1.5;color:var(--text-body);margin:0;
   min-height:3em;text-wrap:pretty;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:var(--font-narrative);}
 
 /* ============================================================
    TEASER FRAGMENTS — each rebuilt from scratch in the v3 system.
@@ -231,8 +229,8 @@ a.card:focus-visible::before{transform:scaleX(1);background:var(--accent)}
    under auto layout each of those recomputes the column widths, and the
    left-aligned header slides with the moving column edge. Fixed layout
    sizes columns from the widths below and ignores content entirely. */
-.tbl{font-family:var(--font-mono);font-size:clamp(12px,1.35vh,13px);width:100%;border-collapse:collapse;table-layout:fixed}
-.tbl th{font-weight:400;color:var(--text-muted);text-align:left;letter-spacing:.1em;
+.tbl{font-family:var(--font-instrument);font-size:clamp(12px,1.35vh,13px);width:100%;border-collapse:collapse;table-layout:fixed}
+.tbl th{font-weight:500;color:var(--text-muted);text-align:left;letter-spacing:0.04em;
   text-transform:uppercase;font-size:.88em;padding:0 0 6px;border-bottom:var(--hair)}
 .tbl th:first-child{width:44%}
 /* The header must share the figures' right edge — that edge is the table's
@@ -249,7 +247,7 @@ a.card:focus-visible::before{transform:scaleX(1);background:var(--accent)}
 .bub{max-width:82%;padding:5px 8px;font-size:clamp(12px,1.5vh,14px);line-height:1.42;border:var(--hair)}
 .bub.b{background:var(--white);align-self:flex-start}
 .bub.u{background:var(--ink-900);color:var(--white);align-self:flex-end;border-color:var(--ink-900)}
-.branch{display:flex;align-items:center;gap:5px;font-family:var(--font-mono);
+.branch{display:flex;align-items:center;gap:5px;font-family:var(--font-instrument);
   font-size:12.5px;letter-spacing:0.04em;text-transform:uppercase;color:var(--accent);margin-top:4px;font-weight:500}
 /* THE HOVER TELL — every card runs one beat of the interface it recreates.
    Cards 01, 02, 05 and 06 already had one; 03 and 04 were inert, which is
@@ -268,7 +266,7 @@ a.card:focus-visible::before{transform:scaleX(1);background:var(--accent)}
              opacity var(--dur-hover) linear}
 .sari-shot figcaption{position:absolute;left:clamp(9px,1.5vh,16px);bottom:clamp(9px,1.5vh,16px);
   padding:6px 8px;border:var(--hair);background:rgba(247,246,242,.94);color:var(--text-primary);
-  font-family:var(--font-mono);font-size:12.5px;font-weight:500;line-height:1;
+  font-family:var(--font-instrument);font-size:12.5px;font-weight:500;line-height:1;
   letter-spacing:.05em;text-transform:uppercase}
 .sari-shot figcaption b{color:var(--accent);font-weight:600}
 .card:hover .sari-shot img,.card:focus-visible .sari-shot img{
@@ -283,7 +281,7 @@ a.card:focus-visible::before{transform:scaleX(1);background:var(--accent)}
    itself does the moment you pick. */
 .cfgt{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(6px,1vh,10px);
   height:100%;min-height:0}
-.cfgt .hd{display:flex;align-items:center;gap:7px;font-family:var(--font-mono);
+.cfgt .hd{display:flex;align-items:center;gap:7px;font-family:var(--font-instrument);
   font-size:clamp(10px,1.25vh,12px);letter-spacing:.03em;text-transform:uppercase;
   font-weight:500;color:var(--text-muted);white-space:nowrap}
 .cfgt .hd b{color:var(--text-primary);font-weight:500}
@@ -313,7 +311,7 @@ a.card:focus-visible::before{transform:scaleX(1);background:var(--accent)}
 .atbz .nm{font-size:clamp(11px,1.4vh,13px);font-weight:600;line-height:1.25}
 .atbz .nm b{display:block;font-weight:600;color:#D01218;font-size:.92em;margin-top:2px}
 .atbz .o{display:flex;align-items:center;gap:7px;padding:6px 8px;border-bottom:var(--hair);
-  font-family:var(--font-mono);font-size:12.5px;letter-spacing:0.04em;text-transform:uppercase;
+  font-family:var(--font-instrument);font-size:12.5px;letter-spacing:0.04em;text-transform:uppercase;
   font-weight:500;color:#8A8A84}
 .atbz .sw{width:17px;height:17px;background:#C2E0E8;border:1px solid #3C4B54;margin-left:auto}
 .atbz .sz{margin-left:auto;min-width:26px;height:19px;display:grid;place-items:center;
@@ -331,10 +329,10 @@ a.card:focus-visible::before{transform:scaleX(1);background:var(--accent)}
    interface, so it is built as a ledger: identifier, criterion, result,
    right-aligned and tabular. The failing row states the measured ratio
    instead of the word FAIL, because the number is the argument. */
-.crit{font-family:var(--font-mono);font-size:clamp(12px,1.35vh,13px);display:grid;gap:0}
+.crit{font-family:var(--font-instrument);font-size:clamp(12px,1.35vh,13px);display:grid;gap:0}
 .crit div{display:flex;align-items:baseline;gap:7px;padding:4px 0;border-bottom:var(--hair);color:var(--text-body)}
 .crit b{color:var(--text-muted);font-weight:400;font-variant-numeric:tabular-nums;flex:none}
-.crit .s{margin-left:auto;letter-spacing:.08em;text-transform:uppercase;font-size:.88em;
+.crit .s{margin-left:auto;letter-spacing:0.04em;text-transform:uppercase;font-size:.88em;
   font-variant-numeric:tabular-nums;flex:none}
 .crit .s.ok{color:var(--data-ok)}
 .crit .no b,.crit .no{color:var(--data-null)}
@@ -391,7 +389,7 @@ a:hover .ph-envelope-simple{transform:translateY(-2px)}
 
 /* Skip link — present on every other page, missing here until now. */
 .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--ink-900);color:var(--paper);
-  padding:10px 16px;font-family:var(--font-mono);font-size:12.5px;font-weight:500;
+  padding:10px 16px;font-family:var(--font-instrument);font-size:12.5px;font-weight:500;
   letter-spacing:.05em;text-transform:uppercase;text-decoration:none}
 .skip:focus{left:0}
 

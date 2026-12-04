@@ -17,7 +17,7 @@
 <meta name="description" content="The type lock, semantic palette, accessibility checks and no-framework build behind djoaniel.com. The site is the work sample.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Radio+Canada:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif&family=Radio+Canada:wght@700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
 <link rel="stylesheet" href="assets/eishiki-v3.css">
@@ -36,7 +36,7 @@
 /* Wordmark override deleted — the lockup is defined once in eishiki-v3.css. */
 
 .pw{padding:var(--space-5xl) 0 0}
-.pt{font:var(--text-display-lg);letter-spacing:-.02em;margin:0 0 var(--space-md);color:var(--text-primary);text-wrap:balance}
+.pt{font:var(--text-display-lg);letter-spacing:var(--track-heading);margin:0 0 var(--space-md);color:var(--text-primary);text-wrap:balance}
 .pk{font:var(--mono-label);letter-spacing:var(--track-label);text-transform:uppercase;
   color:var(--text-muted);margin:0 0 var(--space-lg)}
 .sect{margin:var(--space-5xl) 0 0}
@@ -59,8 +59,8 @@
   text-transform:uppercase;color:var(--text-muted)}
 .spec .k small{display:block;text-transform:none;font:var(--mono-caption);
   letter-spacing:var(--track-data);color:var(--text-muted);margin-top:4px}
-.spec .serif{font-family:var(--font-display);font-weight:var(--display-weight);font-size:34px;line-height:1.1;letter-spacing:-.02em}
-.spec .body{font-family:var(--font-sans);font-size:17px;line-height:1.5}
+.spec .serif{font-family:var(--font-structure);font-size:30px;line-height:1.1;letter-spacing:var(--track-heading);font-weight:var(--weight-heading);}
+.spec .body{font-family:var(--font-narrative);font-size:18px;line-height:1.55;}
 .spec .mono{font:var(--mono-label);letter-spacing:var(--track-label);
   text-transform:uppercase;color:var(--text-primary)}
 
@@ -70,7 +70,7 @@
 .sw .chip{height:56px;border:0.667px solid var(--border-default)}
 .sw .n{font:var(--mono-label);letter-spacing:var(--track-label);
   text-transform:uppercase;color:var(--text-primary)}
-.sw .m{font-family:var(--font-sans);font-size:13px;line-height:1.5;color:var(--text-muted)}
+.sw .m{font-family:var(--font-structure);font-size:13px;line-height:1.5;color:var(--text-muted)}
 
 /* ==================================================================
    THE FLOOR, OPERABLE.
@@ -90,7 +90,7 @@
   border-bottom:var(--border-hair)}
 .floor .ctl input[type=range]{flex:1;height:26px;accent-color:var(--accent);cursor:pointer}
 .floor .stp{width:32px;height:32px;flex:none;border:var(--border-solid);background:var(--white);
-  font-family:var(--font-mono);font-size:15px;font-weight:600;cursor:pointer;padding:0;
+  font-family:var(--font-instrument);font-size:15px;font-weight:600;cursor:pointer;padding:0;
   color:var(--text-primary)}
 .floor .stp:hover{border-color:var(--ink-700);color:var(--text-primary)}
 .floor .pane{display:grid;grid-template-columns:repeat(2,1fr)}
@@ -101,7 +101,7 @@
   color:var(--text-muted);margin-bottom:13px}
 .floor .smp{line-height:1.06;letter-spacing:-.02em;color:var(--text-primary);
   font-family:"Instrument Serif",ui-serif,Georgia,serif;font-weight:400}
-.floor .smp.swapped{font-family:var(--font-sans);font-weight:700;letter-spacing:-.03em}
+.floor .smp.swapped{font-family:"Radio Canada",-apple-system,"Segoe UI",Arial,sans-serif;font-weight:700;letter-spacing:-.03em}
 .floor .flag{display:inline-block;margin-top:15px;padding:5px 9px;border:var(--border-hair);
   font:var(--mono-label);letter-spacing:var(--track-label);text-transform:uppercase;
   color:var(--data-ok);border-color:var(--data-ok)}
@@ -175,10 +175,12 @@
 
     <section class="sect" id="s01">
       <div class="srule"><span class="eb">01 · Type</span><span class="ln"></span><span class="sq"></span></div>
-      <p class="prose">Two families. <b>Radio Canada</b> carries headlines at 600, prose at 400, and the wordmark at 700. <b>IBM Plex Mono</b> carries labels, data, and captions — the machine-read voice.</p>
-      <p class="prose">Until December 2026 the display face was <b>Instrument Serif</b>, under one hard production rule: <b>it never rendered below 24px.</b> 22px is the arithmetic edge; 24px was the production floor with safety margin. Its thin strokes are about a fifteenth of cap height, so at 16px a hairline falls to roughly three-quarters of a device pixel and the rasteriser greys it into mush — on a 1× display, retina cannot be assumed. Where a viewport couldn't afford 24px, titles swapped to Radio Canada 700 rather than shrink the serif into its failure zone. The test below is kept as the record.</p>
+      <p class="prose">Three families, one job each. <b>Archivo</b> carries structure: page titles at 800, the wordmark and headings at 700, component titles at 600, and the working text of the instruments at 400 to 600. <b>Source Serif 4</b> carries narrative: prose, arguments and quotes at 400, with 600 and a true italic for emphasis, its optical size following the type size. <b>IBM Plex Mono</b> carries labels, data, and captions — the machine-read voice.</p>
+      <p class="prose">Until December 2026 the site had two active voices: Radio Canada for the interface and the prose alike, and IBM Plex Mono for the instruments, with Instrument Serif setting display lines on top. A case study read in the same voice as the instrument beside it. Narrative now has a family of its own. The interface stays an instrument; the content reads as editorial.</p>
+      <p class="prose">All three are open source under the SIL Open Font License 1.1 and load at runtime from Google Fonts: Archivo by Héctor Gatti and Omnibus-Type, Source Serif 4 by Frank Grießhammer for Adobe, IBM Plex Mono by IBM. Sizes were recalibrated against glyph metrics rather than carried across. Archivo 800 runs about 45% wider per em than Instrument Serif, so the title ladder steps down to keep its line breaks. Source Serif 4 has a smaller x-height than Radio Canada, so the reading sets at 18px to keep its optical size. Tested at 1×, its thin strokes hold from 13px; no narrative text is set below 14px.</p>
+      <p class="prose">The record. Instrument Serif had one hard production rule: <b>it never rendered below 24px.</b> 22px was the arithmetic edge; 24px was the production floor with safety margin. Its thin strokes are about a fifteenth of cap height, so at 16px a hairline falls to roughly three-quarters of a device pixel and the rasteriser greys it into mush — on a 1× display, retina cannot be assumed. Where a viewport couldn't afford 24px, titles swapped to Radio Canada 700 rather than shrink the serif into its failure zone. The test below still runs both faces.</p>
       <div class="floor">
-        <p class="hd">The 24px floor <span class="px" id="flPx">31px</span></p>
+        <p class="hd">The 24px floor · historical <span class="px" id="flPx">31px</span></p>
         <div class="ctl">
           <button type="button" class="stp" id="flDn" aria-label="Decrease size"><i class="ph ph-minus icon-action" aria-hidden="true"></i></button>
           <input type="range" id="flSize" min="11" max="56" step="1" value="31"
@@ -200,9 +202,9 @@
       </div>
 
       <div class="spec" style="margin-top:var(--space-lg)">
-        <div class="r"><div class="k">Radio Canada 600<small>display · statements</small></div><div class="serif">Dense systems, read at a glance.</div></div>
-        <div class="r"><div class="k">Radio Canada 400<small>prose · UI</small></div><div class="body">The body voice. Calm measure, generous leading — the frame is dense, the reading is quiet.</div></div>
-        <div class="r"><div class="k">IBM Plex Mono<small>labels · data</small></div><div class="mono">Case study 01 · No value returned</div></div>
+        <div class="r"><div class="k">Archivo<small>structure · 400–800</small></div><div class="serif">Dense systems, read at a glance.</div></div>
+        <div class="r"><div class="k">Source Serif 4<small>narrative · 400, 600, italic</small></div><div class="body">The body voice. Calm measure, generous leading — the frame is dense, the reading is quiet.</div></div>
+        <div class="r"><div class="k">IBM Plex Mono<small>labels · data · captions</small></div><div class="mono">Case study 01 · No value returned</div></div>
       </div>
     </section>
 

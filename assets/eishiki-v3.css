@@ -3,20 +3,25 @@
    Reconciled 1:1 against reference/design-export/tokens/*.css
    ("Djoaniel Style" — extracted verbatim from the .fig)
 
-   TWO families, two voices. Revised 2026-12-02.
+   THREE families, three voices. Revised 2026-12-05.
 
-     Radio Canada     — THE ARGUMENT. Headlines and claims at 600.
-                        (Instrument Serif held this role until 2026-12-02.)
-                      — THE STRUCTURE. Wordmark at 700, prose and UI at 400.
-     IBM Plex Mono    — THE MACHINE. Labels, readouts, eyebrows, data.
+     Archivo          — STRUCTURE. Headings, assertions, wordmark,
+                        navigation and every functional interface.
+     Source Serif 4   — NARRATIVE. Prose, arguments, quotes, the reading.
+     IBM Plex Mono    — INSTRUMENTATION. Labels, readouts, captions, data.
+
+   Until 2026-12-05 Radio Canada carried both the interface and the prose,
+   and Instrument Serif set display lines. Narrative now has its own
+   voice; the interface stays an instrument. Instrument Serif survives
+   only in the colophon's floor test, as the historical record.
 
    Removed: Instrument Sans (the type lock retired it) and Anybody 900
    (it existed to set four eyebrow words per page; the eyebrow is a
    machine label, so it belongs to the mono).
 
    THE CASE RULE — the one thing that fixes the headline hierarchy:
-     uppercase belongs to Radio Canada (the wordmark) and to the mono
-     (labels). The serif is never uppercase. All-caps strips a serif of
+     uppercase belongs to the wordmark and to the mono (labels).
+     Headings and prose are never uppercase. All-caps strips a serif of
      its voice, and the negative tracking that made caps survivable was
      crushing the counters at display size.
    ================================================================== */
@@ -80,19 +85,28 @@
   --data-ok:var(--sage);            /* resolved — the "after" side of a fix */
 
   /* families */
-  --font-display:var(--font-sans); /* was Instrument Serif, retired 2026-12-02 */
-  --display-weight:600;
-  --font-sans:"Radio Canada",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  /* the wordmark is Radio Canada 700 — J and I are tailed and barred */
-  --font-wordmark:var(--font-sans);
+  --font-structure:"Archivo",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-narrative:"Source Serif 4","Source Serif Pro",Georgia,Cambria,"Times New Roman",serif;
+  --font-instrument:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* weights: display 800 (page titles), heading 700, subhead 600 (component
+     titles, secondary titles). Tracking stays shallow: Archivo is already
+     tight at display size, and anything past -.012em closed its word spaces. */
+  --weight-display:800;
+  --weight-heading:700;
+  --weight-subhead:600;
+  --track-display:-.012em;
+  --track-heading:-.006em;
 
   /* type shorthands */
-  --text-hero:var(--display-weight) 88px/84.48px var(--font-display);
-  --text-display-lg:var(--display-weight) 46px/52px var(--font-display);
-  --text-display-md:var(--display-weight) 40px/45.6px var(--font-display);
-  --text-wordmark:188px/146.64px var(--font-wordmark);
-  --text-body-lg:17px/29.75px var(--font-sans);
+  --text-display-lg:var(--weight-display) clamp(30px,calc(2.2vw + 22px),38px)/1.12 var(--font-structure);
+  --text-body-lg:17px/29.75px var(--font-structure);
+  /* narrative: sized for x-height parity with the Radio Canada it replaces
+     (0.46 vs 0.52 of the em), so the reading keeps the same optical size.
+     Floor, measured at 1x: hairlines hold from 13px; nothing narrative is
+     set below 14px (card claims on short laptops). Leading is unchanged. */
+  --text-narrative:18px/29.75px var(--font-narrative);
+  --text-narrative-lead:21px/33.25px var(--font-narrative);
+  --text-narrative-sm:15px/1.6 var(--font-narrative);
 
   /* ------------------------------------------------------------------
      MONO SCALE — four roles, replacing six ad-hoc sizes that bottomed
@@ -116,10 +130,10 @@
      case at 400, and takes ZERO tracking, because a monospace column is
      already a grid and letterspacing fights the alignment.
      ------------------------------------------------------------------ */
-  --mono-label:500 13px/1.25 var(--font-mono);      /* eyebrows, nav, chips — UPPERCASE */
-  --mono-caption:400 12.5px/1.35 var(--font-mono);  /* captions, helper, empty states */
-  --mono-data:400 13px/1.5 var(--font-mono);        /* tables, readouts, ISINs, code */
-  --mono-key:600 15px/1.2 var(--font-mono);         /* numbered keys, tokens, step numbers */
+  --mono-label:500 13px/1.25 var(--font-instrument);      /* eyebrows, nav, chips — UPPERCASE */
+  --mono-caption:400 12.5px/1.35 var(--font-instrument);  /* captions, helper, empty states */
+  --mono-data:400 13px/1.5 var(--font-instrument);        /* tables, readouts, ISINs, code */
+  --mono-key:600 15px/1.2 var(--font-instrument);         /* numbered keys, tokens, step numbers */
   --track-label:.04em;
   --track-caption:.02em;
   --track-data:0;
@@ -269,19 +283,19 @@
 /* overflow-x:clip, not hidden — clip does not create a scroll container, so
    the sticky topbar and the .crumb dropdown keep working. Guards .bleed against the
    classic-scrollbar gap on Windows, where 100vw > the visible viewport. */
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip;font-synthesis:none}
 body{margin:0;background:var(--surface-page);color:var(--text-body);
   font:var(--text-body-lg);text-rendering:optimizeLegibility}
 
 /* ==================================================================
-   DISPLAY — Radio Canada at --display-weight (600). Was Instrument Serif
-   until 2026-12-02. Synthesis stays off so a missing weight never fakes
-   bold. The serif's 24px floor no longer applies.
+   DISPLAY — Archivo. Titles at 800, headings at 700, component and
+   secondary titles at 600. Sizes recalibrated 2026-12-05 against glyph
+   width: Archivo 800 runs ~45% wider than Instrument Serif per em, so the
+   ladder steps down to keep the same line breaks. The posed question
+   (.d-md) and the pull quote are narrative, so they set in Source Serif 4.
    ================================================================== */
-.disp,.d-hero,.d-lg,.d-md,.stat .v,.pq q{
-  font-family:var(--font-display);font-weight:var(--display-weight);
-  font-synthesis-weight:none;font-synthesis-style:none;
-  -webkit-font-smoothing:subpixel-antialiased;-moz-osx-font-smoothing:auto;
+.disp,.d-hero,.d-lg,.claim,.stat .v{
+  font-family:var(--font-structure);font-weight:var(--weight-heading);
   color:var(--text-primary);text-wrap:pretty;
 }
 /* THE LADDER — four rungs, each differentiated by role, not just size.
@@ -290,36 +304,37 @@ body{margin:0;background:var(--surface-page);color:var(--text-body);
    the hairlines can't afford to lose. */
 
 /* 01 · page title — one per page */
-.d-hero{font-size:clamp(44px,6.1vw,76px);line-height:1.0;letter-spacing:-.018em;
-  margin:0 0 var(--space-lg)}
+.d-hero{font-size:clamp(30px,4.3vw,54px);line-height:1.04;letter-spacing:var(--track-display);
+  margin:0 0 var(--space-lg);font-weight:var(--weight-display);}
 
 /* 02 · section headline and brief claim — the same rung, so the same style.
    A clear step down from the title rather than a near-match of it. */
-.d-lg,.claim{font-family:var(--font-display);font-weight:var(--display-weight);
-  font-synthesis-weight:none;font-synthesis-style:none;
-  -webkit-font-smoothing:subpixel-antialiased;-moz-osx-font-smoothing:auto;
-  color:var(--text-primary);text-wrap:balance;
-  font-size:clamp(30px,3.3vw,41px);line-height:1.14;letter-spacing:-.012em;
-  margin:0 0 var(--space-lg);max-width:22ch}
+.d-lg,.claim{text-wrap:balance;
+  font-size:clamp(26px,2.5vw,34px);line-height:1.15;letter-spacing:var(--track-heading);
+  margin:0 0 var(--space-lg);max-width:26ch;}
 
 /* 03 · the posed question / aside — italic is the differentiator, not size.
    It's the one thing this face does better than any sans, and it stops
    this rung from reading as a second, smaller headline. */
-.d-md{font-size:clamp(26px,2.5vw,31px);line-height:1.2;letter-spacing:-.006em;
-  font-style:italic;color:var(--text-body);margin:0 0 var(--space-md);max-width:34ch}
+.d-md{font-size:clamp(21px,1.9vw,25px);line-height:1.35;
+  font-style:italic;color:var(--text-body);margin:0 0 var(--space-md);max-width:34ch;font-family:var(--font-narrative);font-weight:400;}
 /* inside an italic line, emphasis reverses to roman */
 .d-md em{font-style:normal}
-.pq em,.d-lg em,.claim em{font-style:italic}
+.pq em{font-style:italic}
 
 /* ==================================================================
    PROSE — Radio Canada, 714px measure
    ================================================================== */
-.prose{max-width:var(--prose);margin:0 0 var(--space-md);font:var(--text-body-lg);
+.prose{max-width:var(--prose);margin:0 0 var(--space-md);font:var(--text-narrative);
   color:var(--text-body);text-wrap:pretty}
 .prose:last-child{margin-bottom:0}
-.prose.lead{font-size:19px;line-height:33.25px;color:var(--text-primary)}
-.prose b,.prose strong{font-weight:600;color:var(--text-primary)}
+.prose.lead{color:var(--text-primary);font:var(--text-narrative-lead);}
+b,strong{font-weight:600}
+.prose b,.prose strong{color:var(--text-primary)}
 
+/* the page kicker — case-study label above the title */
+.kicker,.aside p.kicker{font:var(--mono-label);letter-spacing:var(--track-label);text-transform:uppercase;
+  color:var(--text-muted);margin:var(--space-lg) 0 var(--space-md)}
 /* mono "//" aside — the NDA/meta device */
 .mono-note{display:flex;gap:var(--space-2xs);max-width:var(--prose);
   font:var(--text-data-value);color:var(--text-muted);margin:var(--space-md) 0 0;text-wrap:pretty}
@@ -366,7 +381,7 @@ a.plain,a.arrow{text-decoration:none}
    TOOLTIP
    ================================================================== */
 .tip{position:absolute;z-index:80;max-width:290px;background:var(--surface-inverse);
-  color:var(--text-inverse);font-family:var(--font-sans);font-size:13px;line-height:1.55;
+  color:var(--text-inverse);font-family:var(--font-structure);font-size:13px;line-height:1.55;
   padding:10px 13px;opacity:0;transform:translateY(var(--rise-tip));pointer-events:none;
   transition:opacity var(--dur-tip) linear,transform var(--dur-tip) var(--ease-snap)}
 .tip.on{opacity:1;transform:translateY(0)}
@@ -633,8 +648,8 @@ section[id],main[id],.live[id],.sec[id]{
   padding-left:var(--space-lg)}
 .aside .k{display:block;font:var(--mono-label);letter-spacing:var(--track-label);
   text-transform:uppercase;color:var(--accent);margin:0 0 var(--space-2xs)}
-.aside p{margin:0 0 var(--space-md);font-family:var(--font-sans);
-  font-size:14px;line-height:1.62;color:var(--text-body);max-width:52ch}
+.aside p{margin:0 0 var(--space-md);
+  color:var(--text-body);max-width:52ch;font:var(--text-narrative-sm);}
 .aside p:last-child{margin-bottom:0}
 .aside p b{color:var(--text-primary)}
 .aside .note{margin-top:var(--space-lg);font:var(--mono-caption);letter-spacing:var(--track-caption);
@@ -721,7 +736,7 @@ section[id],main[id],.live[id],.sec[id]{
 /* the imperative. Sans, not serif: this is an instruction, not a claim,
    and it has to out-shout body prose without pretending to be a headline.
    Weight and ink do that work — size only steps one rung. */
-.live-im{font-family:var(--font-sans);font-weight:600;
+.live-im{font-family:var(--font-structure);font-weight:600;
   font-size:clamp(16px,1.5vw,19px);line-height:1.3;
   color:var(--text-primary);flex:1 1 28ch;min-width:20ch}
 .live-hd .ln{height:1px;background:var(--border-default);flex:1 1 40px}
@@ -759,7 +774,7 @@ section[id],main[id],.live[id],.sec[id]{
   background:var(--surface-inverse);color:var(--text-inverse);
   padding:var(--space-xs) var(--space-md);margin:var(--space-xl) 0 0}
 .hero-live .live-mk{background:var(--state-operator);color:var(--state-operator-on)}
-.hero-live .t{font-family:var(--font-sans);font-weight:500;font-size:15px;
+.hero-live .t{font-family:var(--font-structure);font-weight:500;font-size:15px;
   line-height:1.35;color:var(--text-inverse);flex:1 1 auto;min-width:16ch}
 .hero-live .t b{font-weight:700}
 /* the jump. Inverted against the bar: the slab stays accent, the face
@@ -804,7 +819,7 @@ section[id],main[id],.live[id],.sec[id]{
    exactly one piece of punctuation and uses it in two places.
    ------------------------------------------------------------------ */
 .logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
-.logo .wm{font-family:var(--font-wordmark);font-weight:700;font-size:17px;
+.logo .wm{font-family:var(--font-structure);font-weight:700;font-size:17px;
   letter-spacing:-.02em;text-transform:uppercase;color:var(--text-primary)}
 .logo .sq{width:9px;height:9px;background:var(--accent);display:block}
 /* wrap: About carries a fourth item (Résumé) since the conversion pass. */
@@ -847,7 +862,7 @@ section[id],main[id],.live[id],.sec[id]{
   transition:border-color var(--dur-med) linear,background var(--dur-med) linear}
 .df .lbl{font:var(--text-label);color:var(--text-muted);text-transform:uppercase;
   letter-spacing:0.04em}
-.df .val{padding:7px 0 0;font-family:var(--font-sans);font-weight:600;font-size:16px;
+.df .val{padding:7px 0 0;font-family:var(--font-structure);font-weight:600;font-size:16px;
   line-height:23.2px;color:var(--text-primary);transition:color var(--dur-med) linear}
 .df.is-null .val{color:var(--data-null)}
 .df.is-ok   .val{color:var(--data-ok)}
@@ -925,17 +940,17 @@ section[id],main[id],.live[id],.sec[id]{
    the number, the title and the description stack on every page that uses
    this component, not just the one it was last checked on. */
 .state .n,.state .t,.state .d{display:block}
-.state .n{font-family:var(--font-mono);font-weight:600;font-size:15px;line-height:19px;
+.state .n{font-family:var(--font-instrument);font-weight:600;font-size:15px;line-height:19px;
   letter-spacing:-.025em;color:var(--text-primary)}
 .state.on .n{color:var(--accent)}
 .state .t{font:var(--text-label);letter-spacing:0.04em;text-transform:uppercase;
   color:var(--text-muted);margin:13px 0 7px}
-.state .d{font-family:var(--font-sans);font-size:13px;line-height:1.55;color:var(--text-body)}
+.state .d{font-family:var(--font-structure);font-size:13px;line-height:1.55;color:var(--text-body)}
 .state-out{margin-top:var(--space-xs);border:var(--border-hair);
   background:var(--surface-card-25);padding:var(--space-md);
   display:grid;grid-template-columns:1fr auto;gap:var(--space-md);align-items:center}
-.state-out .txt{font-family:var(--font-sans);font-size:15px;line-height:1.6;color:var(--text-body)}
-.state-out .tok{font-family:var(--font-mono);font-size:24px;font-weight:600;
+.state-out .txt{font-family:var(--font-structure);font-size:15px;line-height:1.6;color:var(--text-body)}
+.state-out .tok{font-family:var(--font-instrument);font-size:24px;font-weight:600;
   color:var(--text-primary);white-space:nowrap}
 
 /* ==================================================================
@@ -948,10 +963,10 @@ section[id],main[id],.live[id],.sec[id]{
 .rule.blanket{border-left:2px solid var(--text-primary);background:var(--white)}
 .rule .cond{font:var(--text-label);letter-spacing:0.04em;text-transform:uppercase;
   color:var(--text-muted);line-height:1.6}
-.rule .out{font-family:var(--font-sans);font-size:15px;line-height:1.6;
+.rule .out{font-family:var(--font-structure);font-size:15px;line-height:1.6;
   color:var(--text-body);margin:0}
 .rule .out b{font-weight:600;color:var(--text-primary)}
-.rule .tok{font-family:var(--font-mono);font-size:22px;font-weight:600;
+.rule .tok{font-family:var(--font-instrument);font-size:22px;font-weight:600;
   color:var(--text-primary);text-align:right;white-space:nowrap}
 
 /* ==================================================================
@@ -975,13 +990,13 @@ section[id],main[id],.live[id],.sec[id]{
   padding:14px 18px;text-align:center;color:var(--text-primary)}
 .influence-hub .k,.influence-hub small{font:var(--mono-caption);
   letter-spacing:var(--track-caption);text-transform:uppercase;color:var(--text-muted)}
-.influence-hub strong{font-family:var(--font-sans);font-size:17px;line-height:1.25;
-  font-weight:700}
+.influence-hub strong{font-family:var(--font-structure);font-size:17px;line-height:1.25;
+  font-weight:var(--weight-subhead);}
 .influence-nodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:var(--space-2xs);margin-top:var(--space-sm)}
 .influence-node{min-height:44px;border:0.667px solid var(--border-default);
   background:var(--surface-page);color:var(--text-primary);padding:9px 12px;
-  font-family:var(--font-sans);font-size:13.5px;line-height:1.25;font-weight:600;
+  font-family:var(--font-structure);font-size:13.5px;line-height:1.25;font-weight:600;
   text-align:center;cursor:pointer;
   transition:border-color var(--dur-fast) linear,background var(--dur-fast) linear,
     color var(--dur-fast) linear,transform var(--dur-med) var(--ease-out)}
@@ -995,10 +1010,10 @@ section[id],main[id],.live[id],.sec[id]{
 .influence-detail-key{display:grid;gap:5px}
 .influence-kind{font:var(--text-label);letter-spacing:var(--track-label);
   text-transform:uppercase;color:var(--accent)}
-.influence-title{font-family:var(--font-sans);font-size:15px;line-height:1.35;
+.influence-title{font-family:var(--font-structure);font-size:15px;line-height:1.35;
   color:var(--text-primary)}
-.influence-copy{font-family:var(--font-sans);font-size:14px;line-height:1.55;
-  color:var(--text-body);margin:0}
+.influence-copy{
+  color:var(--text-body);margin:0;font:var(--text-narrative-sm);}
 
 /* Enhanced orbit. Without JS the same markup remains a readable grid. */
 .influence-map.is-ready:not(.is-compact) .influence-stage{height:360px;padding:0}
@@ -1026,15 +1041,15 @@ section[id],main[id],.live[id],.sec[id]{
    rules read as one measured row across the page, not three stubs. */
 .stats{display:flex;flex-wrap:wrap;gap:var(--space-3xl)}
 .stat{display:flex;flex-direction:column;gap:10px;min-width:180px;flex:1 1 0}
-.stat .v{font-size:46px;line-height:52px;letter-spacing:-.03em}
+.stat .v{font-size:34px;line-height:1.15;letter-spacing:var(--track-heading);}
 .stat .r{height:1px;background:var(--text-primary)}
 .stat .l{font:var(--text-label);text-transform:uppercase;color:var(--text-muted);
   letter-spacing:0.04em}
 .stat .n{font:var(--text-caption);color:var(--text-faint)}
 
 .pq{margin:0;max-width:880px}
-.pq q{quotes:none;display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.14;
-  letter-spacing:-.03em}
+.pq q{quotes:none;display:block;font-size:clamp(22px,2.3vw,29px);line-height:1.3;
+  font-family:var(--font-narrative);font-weight:400;color:var(--text-primary);}
 .pq .by{margin-top:var(--space-md);display:flex;align-items:center;gap:var(--space-xs)}
 .pq .by .r{width:34px;height:1px;background:var(--text-primary);flex-shrink:0}
 .pq .by span{font:var(--text-caption);text-transform:uppercase;color:var(--text-muted);
@@ -1074,14 +1089,14 @@ section[id],main[id],.live[id],.sec[id]{
 .pn .k{display:flex;align-items:center;gap:9px;font:var(--text-label);
   letter-spacing:0.04em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}
 .pn.next .k{justify-content:flex-end}
-.pn .t{font-family:var(--font-display);font-weight:var(--display-weight);font-size:28px;line-height:1.1;
-  letter-spacing:-.03em;text-transform:uppercase;color:var(--text-primary)}
+.pn .t{font-family:var(--font-structure);font-weight:var(--weight-subhead);font-size:22px;line-height:1.2;
+  letter-spacing:var(--track-heading);color:var(--text-primary)}
 
 .foot{border-top:var(--border-hair);margin-top:var(--space-5xl)}
 .foot .in{max-width:var(--csmax);margin:0 auto;padding:var(--space-lg) var(--gut);
   display:flex;align-items:center;justify-content:space-between;gap:var(--space-lg)}
 .foot .z{font:var(--text-caption);letter-spacing:0.02em;color:var(--text-muted)}
-/* 意識 — the Latin faces have no CJK. Pinned to a Mincho stack. */
+/* 意識 — none of the three families has CJK. Pinned to a Mincho stack. */
 .foot .mk{font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;
   font-size:20px;letter-spacing:.2em;color:var(--text-primary)} /* CJK — .2em is correct here and exempt from the mono tracking rule; Mincho is not monospace */
 
@@ -1113,7 +1128,7 @@ section[id],main[id],.live[id],.sec[id]{
 .facts .f:last-child{border-right:0}
 .facts .k{font:var(--text-label);letter-spacing:0.04em;text-transform:uppercase;
   color:var(--text-muted);margin-bottom:9px}
-.facts .v{font-family:var(--font-sans);font-weight:600;font-size:15px;line-height:1.35;
+.facts .v{font-family:var(--font-structure);font-weight:600;font-size:15px;line-height:1.35;
   color:var(--text-primary)}
 .facts .v small{display:block;font-weight:400;font-size:13px;color:var(--text-muted);
   margin-top:4px}
@@ -1124,16 +1139,16 @@ section[id],main[id],.live[id],.sec[id]{
   align-items:start;padding:var(--space-xl) 0;border-bottom:var(--border-hair);
   text-decoration:none;transition:background var(--dur-fast) linear}
 .wrow:hover{background:var(--white);text-decoration:none}
-.wrow .n{font-family:var(--font-mono);font-weight:600;font-size:15px;line-height:1;
+.wrow .n{font-family:var(--font-instrument);font-weight:600;font-size:15px;line-height:1;
   letter-spacing:-.025em;color:var(--text-faint);padding-top:6px}
 .wrow:hover .n{color:var(--text-primary)}
-.wrow .t{font-family:var(--font-display);font-weight:var(--display-weight);
-  font-size:clamp(26px,3vw,34px);line-height:1.08;letter-spacing:-.03em;
-  text-transform:uppercase;color:var(--text-primary);margin:0}
+.wrow .t{font-family:var(--font-structure);font-weight:var(--weight-heading);
+  font-size:clamp(22px,2.2vw,27px);line-height:1.15;letter-spacing:var(--track-heading);
+  color:var(--text-primary);margin:0}
 .wrow .tags{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-top:11px}
 .wrow .tags span{font:var(--text-caption);letter-spacing:0.04em;text-transform:uppercase;
   color:var(--text-muted)}
-.wrow .d{font-family:var(--font-sans);font-size:15px;line-height:1.6;
+.wrow .d{font-family:var(--font-structure);font-size:15px;line-height:1.6;
   color:var(--text-body);margin:0;padding-top:4px}
 .wrow .g{font:var(--text-data-value);color:var(--text-faint);text-align:right;
   padding-top:6px;transition:transform var(--dur-fast) var(--ease-snap),color var(--dur-fast) linear}
@@ -1154,32 +1169,32 @@ section[id],main[id],.live[id],.sec[id]{
 .cardx{border:var(--border-hair);background:var(--surface-card-30);padding:var(--space-md)}
 .cardx .n{font:var(--text-label);letter-spacing:0.04em;text-transform:uppercase;
   color:var(--accent);margin-bottom:11px}
-.cardx .t{font-family:var(--font-sans);font-weight:700;font-size:15px;line-height:1.3;
+.cardx .t{font-family:var(--font-structure);font-weight:var(--weight-subhead);font-size:15px;line-height:1.3;
   color:var(--text-primary);margin-bottom:7px}
-.cardx .d{font-family:var(--font-sans);font-size:13.5px;line-height:1.55;
-  color:var(--text-body)}
+.cardx .d{
+  color:var(--text-body);font:var(--text-narrative-sm);}
 
 /* ---- NUMBERED PRINCIPLE ROWS ---- */
 .plist{border:var(--border-hair);background:var(--surface-card-30)}
 .prow{display:grid;grid-template-columns:64px 1fr;gap:var(--space-md);
   padding:var(--space-md) var(--space-md);border-bottom:var(--border-hair)}
 .prow:last-child{border-bottom:0}
-.prow .n{font-family:var(--font-mono);font-weight:600;font-size:15px;line-height:1.2;
+.prow .n{font-family:var(--font-instrument);font-weight:600;font-size:15px;line-height:1.2;
   letter-spacing:-.025em;color:var(--text-faint)}
-.prow .t{font-family:var(--font-sans);font-weight:700;font-size:16px;
+.prow .t{font-family:var(--font-structure);font-weight:var(--weight-subhead);font-size:16px;
   color:var(--text-primary);margin-bottom:6px}
-.prow .d{font-family:var(--font-sans);font-size:15px;line-height:1.6;color:var(--text-body)}
+.prow .d{color:var(--text-body);font:var(--text-narrative-sm);}
 .prow .d b{font-weight:600;color:var(--text-primary)}
 
 /* ---- STEP FLOW ---- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-xs)}
 .step{border:var(--border-hair);background:var(--surface-card-30);padding:var(--space-md);
   border-top:2px solid var(--text-primary)}
-.step .n{font-family:var(--font-mono);font-weight:600;font-size:15px;line-height:1;
+.step .n{font-family:var(--font-instrument);font-weight:600;font-size:15px;line-height:1;
   color:var(--accent);margin-bottom:13px}
 .step .t{font:var(--text-label);letter-spacing:0.04em;text-transform:uppercase;
   color:var(--text-primary);margin-bottom:9px}
-.step .d{font-family:var(--font-sans);font-size:13.5px;line-height:1.55;color:var(--text-body)}
+.step .d{color:var(--text-body);font:var(--text-narrative-sm);}
 
 /* ---- CHAT — conversation design artifact ---- */
 .chat{max-width:520px;border:var(--border-hair);background:var(--surface-card-30);
@@ -1187,7 +1202,7 @@ section[id],main[id],.live[id],.sec[id]{
 .chat .hdr{font:var(--text-label);letter-spacing:0.04em;text-transform:uppercase;
   color:var(--text-muted);margin-bottom:var(--space-md);padding-bottom:var(--space-2xs);
   border-bottom:var(--border-hair)}
-.bub{max-width:84%;padding:11px 14px;font-family:var(--font-sans);font-size:14px;
+.bub{max-width:84%;padding:11px 14px;font-family:var(--font-structure);font-size:14px;
   line-height:1.5;margin-bottom:9px}
 .bub.bot{background:var(--white);border:var(--border-hair);color:var(--text-primary)}
 .bub.user{background:var(--surface-inverse);color:var(--text-inverse);margin-left:auto}
@@ -1225,11 +1240,11 @@ section[id],main[id],.live[id],.sec[id]{
 .vpair{border:var(--border-hair);background:var(--surface-card-30);padding:var(--space-md)}
 .vpair .tag{font:var(--text-label);letter-spacing:0.04em;text-transform:uppercase;
   color:var(--text-muted);margin-bottom:11px}
-.vpair .before{font-family:var(--font-mono);font-size:12.5px;line-height:1.5;
+.vpair .before{font-family:var(--font-instrument);font-size:12.5px;line-height:1.5;
   color:var(--data-null);padding-bottom:10px;margin-bottom:10px;
   border-bottom:0.667px dashed var(--border-default);text-decoration:line-through;
   text-decoration-color:rgba(169,46,38,.4)}
-.vpair .after{font-family:var(--font-sans);font-size:14px;line-height:1.55;
+.vpair .after{font-family:var(--font-structure);font-size:14px;line-height:1.55;
   color:var(--text-primary)}
 
 /* ---- SWATCH COLLECTIONS ---- */
@@ -1237,7 +1252,7 @@ section[id],main[id],.live[id],.sec[id]{
 .colcard{border:var(--border-hair);background:var(--surface-card-30);padding:var(--space-md)}
 .colcard .h{font:var(--text-label);letter-spacing:0.04em;text-transform:uppercase;
   color:var(--text-primary);margin-bottom:9px}
-.colcard .s{font-family:var(--font-sans);font-size:13.5px;line-height:1.55;
+.colcard .s{font-family:var(--font-structure);font-size:13.5px;line-height:1.55;
   color:var(--text-body);margin-bottom:var(--space-md)}
 .swatches{display:flex;flex-wrap:wrap;gap:7px}
 .swatches i{display:block;width:34px;height:34px;border:0.667px solid rgba(9,9,9,.12)}
@@ -1249,7 +1264,7 @@ section[id],main[id],.live[id],.sec[id]{
   padding:12px 0;border-bottom:var(--border-hair)}
 .dl .k{font:var(--text-label);letter-spacing:0.04em;text-transform:uppercase;
   color:var(--text-muted);padding-top:3px}
-.dl .v{font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--text-primary)}
+.dl .v{font-family:var(--font-structure);font-size:14px;line-height:1.5;color:var(--text-primary)}
 .dl .v small{display:block;color:var(--text-muted);font-size:12.5px;margin-top:3px}
 /* ---- TESSA · HONEST HANDOFF ----
    The listing model used to sit in a narrow right rail beside the copy.

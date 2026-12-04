@@ -21,14 +21,14 @@ work/sarisari-snaps.html      case study — physical product, parametric system
 work/sarisari-studio.html     case study — True Size configurator & storefront
 work/unhappy-path.html        case study — component & state library, activewear retail
 work/accessibility-lab.html   the playable WCAG 2.2 AA audit lab
-type-lock.html                the Instrument Serif floor test (face retired 2026-12-02)
+type-lock.html                the Instrument Serif floor test (historical; face retired 2026-12-05)
 ```
 
 ## The rules it's built against
 
-- **Two families.** Radio Canada carries headlines (600), prose (400) and the
-  wordmark (700); IBM Plex Mono carries labels and data. Instrument Serif was
-  retired 2026-12-02; the colophon keeps its 24px floor test as the record.
+- **Three voices, three families.** Archivo for structure (headings, wordmark,
+  navigation, interfaces), Source Serif 4 for narrative, IBM Plex Mono for
+  instrumentation. Tokens: `--font-structure`, `--font-narrative`, `--font-instrument`.
 - **The page never scrolls.** It's a console, not a document: content changes inside
   panes, the frame stays at `100dvh`. Pane-internal scroll is fine.
 - **Colour behaves like livery.** Paper is the airframe; ink is structure; blue means *read this* or *current*; orange means the operator is live, working, or armed; red is an exception; sage is resolved. A button is not orange merely because it is clickable.
